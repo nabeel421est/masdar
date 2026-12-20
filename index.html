@@ -778,6 +778,7 @@ function loadDrafts(){try{return JSON.parse(localStorage.getItem(draftsKey())||'
 function storeDrafts(D){try{localStorage.setItem(draftsKey(),JSON.stringify(D))}catch(e){}}
 function persistDraft(){const d=S.draft;if(!d||d.id||!KEEP_DRAFT.includes(d.type)||!S.user)return;const D=loadDrafts();if((d.lines||[]).some(l=>l.itemId))D[d.type]=d;else delete D[d.type];storeDrafts(D)}
 function dropDraft(type){const D=loadDrafts();if(D[type]){delete D[type];storeDrafts(D)}}
+function lCode(l){const it=l&&l.itemId?byId('items',l.itemId):null;return (it&&it.code)||(l&&l.code)||''}
 const VM=['benefit','cash','transfer'];const vmOpts=cur=>VM.concat(cur&&!VM.includes(cur)?[cur]:[]);
 const hasPM=type=>type==='sale'||type==='purchase';const pmList=type=>type==='purchase'?PPM:PM;const NONCASH=['benefit','transfer'];
 function pmOf(d){return d.payMethod||(docTotals(d).rem>0.0005?'credit':'cash')}
@@ -1207,7 +1208,7 @@ function docReport(type,d){
   if(p&&p.phone)meta.push([t('phone'),p.phone]);if(p&&p.taxNo)meta.push([t('taxNo'),p.taxNo]);if(d.ref)meta.push([t('ref'),d.ref]);
   const showTax=false;const showRecv=type==='purchase'&&d.id;if(showRecv)meta.push([t('recvStatus'),t('rs_'+recvStatus(d))]);
   const cols=[{h:'#'},{h:t('code')},{h:t('item')},{h:t('unit')},{h:t('qty'),n:1}];if(cfg.money)cols.push({h:t('price'),n:1});if(showTax)cols.push({h:t('taxCol')});if(cfg.money)cols.push({h:t('total'),n:1});if(showRecv)cols.push({h:t('recvCol')});
-  const rows=(d.lines||[]).map((l,i)=>{const r=[i+1,l.code||'',lName(l),l.unit||'',fq(l.qty)];if(cfg.money)r.push(fmt(l.price));if(showTax){const rt=lineRate(d,l);r.push(l.taxable===false?t('exempt'):rt?fq(rt)+'% '+(l.taxIncl?t('inclShort'):t('exclShort')):'—')}if(cfg.money)r.push(fmt(l.qty*l.price));if(showRecv)r.push(l.recvAt?'✓ '+t('recvDone'):'—');return r});
+  const rows=(d.lines||[]).map((l,i)=>{const r=[i+1,lCode(l),lName(l),l.unit||'',fq(l.qty)];if(cfg.money)r.push(fmt(l.price));if(showTax){const rt=lineRate(d,l);r.push(l.taxable===false?t('exempt'):rt?fq(rt)+'% '+(l.taxIncl?t('inclShort'):t('exclShort')):'—')}if(cfg.money)r.push(fmt(l.qty*l.price));if(showRecv)r.push(l.recvAt?'✓ '+t('recvDone'):'—');return r});
   const rates=[...new Set((d.lines||[]).map(l=>lineRate(d,l)).filter(Boolean))];
   const totals=[];
   if(cfg.money){totals.push([t('subNet'),money(T.sub)]);if(T.disc)totals.push([t('discount'),money(T.disc)]);if(T.tax)totals.push([t('tax')+(rates.length===1?' ('+fq(rates[0])+'%)':''),money(T.tax)]);
@@ -1219,7 +1220,7 @@ function deliveryReport(d){
   const p=d.partyId?byId('customers',d.partyId):null;
   const meta=[[t('no'),docNo('sale',d)],[t('date'),d.date],[t('customer'),partyName('customer',d)]];if(p&&p.phone)meta.push([t('phone'),p.phone]);if(p&&p.address)meta.push([t('address'),p.address]);
   const cols=[{h:'#'},{h:t('code')},{h:t('item')},{h:t('unit')},{h:t('qty'),n:1}];
-  const rows=(d.lines||[]).map((l,i)=>[i+1,l.code||'',lName(l),l.unit||'',fq(l.qty)]);
+  const rows=(d.lines||[]).map((l,i)=>[i+1,lCode(l),lName(l),l.unit||'',fq(l.qty)]);
   const tq=(d.lines||[]).reduce((s,l)=>s+(+l.qty||0),0);
   return repHtml({title:t('deliveryNote'),meta,tables:[{cols,rows,foot:[t('total'),'','','',fq(tq)]}],totals:[[t('itemsCountLbl'),String((d.lines||[]).length)],[t('totalQty'),fq(tq),1]],note:d.notes});
 }
@@ -1449,7 +1450,7 @@ function listReport(type){
   const isSale=type==='sale';const byPm={};PM.forEach(m=>byPm[m]={n:0,t:0});if(isSale)rows.forEach(d=>{const m=pmOf(d);byPm[m].n++;byPm[m].t+=docTotals(d).total});
   let tt=0,tp=0,tr=0,tq=0;const agg={};
   const r=rows.map(d=>{const T=docTotals(d);tt+=T.total;tp+=T.paid;tr+=T.rem;const qq=(d.lines||[]).reduce((s,l)=>s+(+l.qty||0),0);tq+=qq;
-    (d.lines||[]).forEach(l=>{const it=byId('items',l.itemId);const a=agg[l.itemId]||(agg[l.itemId]={code:l.code,name:it?iName(it):lName(l),unit:it?it.unit:l.unit,qty:0,val:0});a.qty+=(+l.qty||0)*(+l.factor||1);a.val+=(+l.qty||0)*(+l.price||0)});
+    (d.lines||[]).forEach(l=>{const it=byId('items',l.itemId);const a=agg[l.itemId]||(agg[l.itemId]={code:lCode(l),name:it?iName(it):lName(l),unit:it?it.unit:l.unit,qty:0,val:0});a.qty+=(+l.qty||0)*(+l.factor||1);a.val+=(+l.qty||0)*(+l.price||0)});
     if(isSale)return [docNo(type,d),d.date,partyName(cfg.party,d),t('pm_'+pmOf(d)),fmt(T.total),fmt(T.paid),fmt(T.rem)];
     return cfg.money?[docNo(type,d),d.date,partyName(cfg.party,d),fmt(T.total),fmt(T.paid),fmt(T.rem)]:[docNo(type,d),d.date,partyName(cfg.party,d),(d.lines||[]).length,fq(qq)]});
   const cols=cfg.money?[{h:t('no')},{h:t('date')},{h:t(cfg.party)},{h:t('total'),n:1},{h:t(cfg.paidLabel),n:1},{h:t('remaining'),n:1}]:[{h:t('no')},{h:t('date')},{h:t('recipient')},{h:t('lines'),n:1},{h:t('qty'),n:1}];
@@ -1781,7 +1782,7 @@ async function saveCount(){
   const rec={id:uid(),no:nextNo('counts'),date:c.date||today(),notes:c.notes||'',lines,createdAt:Date.now(),createdBy:S.user.u};
   try{await Store.save('counts',rec)}catch(e){return}S.count=null;toast(t('countSaved'),'ok');render();openCount(rec);
 }
-function openCount(x){const html=repHtml({title:t('countDoc'),meta:[[t('no'),'CNT-'+pad(x.no)],[t('date'),x.date],[t('lines'),(x.lines||[]).length]],tables:[{cols:[{h:'#'},{h:t('code')},{h:t('name')},{h:t('unit')},{h:t('systemQty'),n:1},{h:t('actualQty'),n:1},{h:t('diff'),n:1}],rows:(x.lines||[]).map((l,i)=>[i+1,l.code,lName(l),l.unit,fq(l.system),fq(l.actual),fq(l.diff)])}],note:x.notes});
+function openCount(x){const html=repHtml({title:t('countDoc'),meta:[[t('no'),'CNT-'+pad(x.no)],[t('date'),x.date],[t('lines'),(x.lines||[]).length]],tables:[{cols:[{h:'#'},{h:t('code')},{h:t('name')},{h:t('unit')},{h:t('systemQty'),n:1},{h:t('actualQty'),n:1},{h:t('diff'),n:1}],rows:(x.lines||[]).map((l,i)=>[i+1,lCode(l),lName(l),l.unit,fq(l.system),fq(l.actual),fq(l.diff)])}],note:x.notes});
   openPreview({title:t('countDoc')+' CNT-'+pad(x.no),html,filename:t('countDoc')+' CNT-'+pad(x.no),message:t('countDoc')+' CNT-'+pad(x.no)+' — '+x.date});
   const mf=document.createElement('div');mf.className='mf';mf.innerHTML=`<button class="btn danger sm" id="cDel">${ic('trash')}${t('del')}</button>`;if(!isAdmin())return;$('#modal-root .dlg').appendChild(mf);
   $('#cDel').onclick=async()=>{if(!await confirmDlg(t('confirmDel'),1))return;try{await Store.remove('counts',x.id);closeModal();toast(t('deleted'),'ok');render()}catch(e){}};}
@@ -1929,7 +1930,7 @@ function expenseRows(f){return S.data.vouchers.filter(v=>isExpense(v)&&inRange(v
 function profitData(f){const ac=avgCosts(f.to);const items={},docs=[];let rev=0,cg=0,rrev=0,rcg=0;
   const run=(type,sign)=>S.data[DOCS[type].col].forEach(d=>{if(!inRange(d.date,f))return;const T=docTotals(d);const ratio=T.sub>0?Math.max(T.sub-T.disc,0)/T.sub:1;let dr=0,dc=0;
     (d.lines||[]).forEach(l=>{const b=(+l.qty||0)*(+l.factor||1);const r=lineTax(d,l).net*ratio;const c=b*(ac[l.itemId]||0);dr+=r;dc+=c;
-      const it=byId('items',l.itemId);const a=items[l.itemId]||(items[l.itemId]={code:it?it.code:l.code,name:it?iName(it):lName(l),unit:it?it.unit:l.unit,q:0,r:0,c:0,avg:ac[l.itemId]||0});a.q+=sign*b;a.r+=sign*r;a.c+=sign*c});
+      const it=byId('items',l.itemId);const a=items[l.itemId]||(items[l.itemId]={code:lCode(l),name:it?iName(it):lName(l),unit:it?it.unit:l.unit,q:0,r:0,c:0,avg:ac[l.itemId]||0});a.q+=sign*b;a.r+=sign*r;a.c+=sign*c});
     if(sign>0){rev+=dr;cg+=dc}else{rrev+=dr;rcg+=dc}docs.push({type,d,r:sign*dr,c:sign*dc})});
   run('sale',1);run('salesReturn',-1);
   const exp=expenseRows(f).reduce((s,v)=>s+(+v.amount||0),0);const ns=rev-rrev,nc=cg-rcg,gp=ns-nc;
@@ -2004,7 +2005,7 @@ function recvFilter(f){return S.data.purchases.filter(d=>inRange(d.date,f)&&(!f.
 PAGES.receiving={html(){const f=getF('recv',{st:'open',party:'',q:'',from:'2000-01-01'});const L=recvFilter(f);
   const card=d=>{const st=recvStatus(d);const lines=d.lines||[];
     return `<div class="card recv-card rc-${st}"><div class="between" style="gap:8px;flex-wrap:wrap"><div><b>${h(docNo('purchase',d))}</b> <span class="muted small">· ${h(d.date)}</span><div class="small">${h(partyName('supplier',d))}</div></div><div class="row" style="gap:6px">${recvChip(d)}</div></div>
-    <div class="recv-lines">${lines.map((l,i)=>l.itemId?`<div class="recv-ln ${l.recvAt?'ok':''}"><div class="rl-main"><b>${h(lName(l))}</b><span class="muted small">${h(l.code||'')} · ${fq(l.qty)} ${h(l.unit||'')}</span>${l.recvAt?`<span class="small pos">✓ ${t('recvDone')} · ${h(recvWhen(l.recvAt))}${l.recvBy?' · '+h(l.recvBy):''}</span>`:''}</div>
+    <div class="recv-lines">${lines.map((l,i)=>l.itemId?`<div class="recv-ln ${l.recvAt?'ok':''}"><div class="rl-main"><b>${h(lName(l))}</b><span class="muted small">${h(lCode(l))} · ${fq(l.qty)} ${h(l.unit||'')}</span>${l.recvAt?`<span class="small pos">✓ ${t('recvDone')} · ${h(recvWhen(l.recvAt))}${l.recvBy?' · '+h(l.recvBy):''}</span>`:''}</div>
       ${l.recvAt?(isAdmin()?`<button class="btn sm ghost" data-act="recvUndo" data-id="${d.id}" data-i="${i}">${t('recvUndo')}</button>`:`<span class="rs rs-full">✓</span>`):`<button class="btn sm primary" data-act="recvLine" data-id="${d.id}" data-i="${i}">${ic('check')}${t('recvBtn')}</button>`}</div>`:'').join('')}</div>
     <div class="row end" style="margin-top:10px;gap:8px">${canSee('list-purchase')?`<button class="btn sm" data-act="recvOpen" data-id="${d.id}">${ic('eye')}${t('openInv')}</button>`:''}${st!=='full'?`<button class="btn sm primary" data-act="recvAllBtn" data-id="${d.id}">${ic('check')}${t('recvAll')}</button>`:''}</div></div>`};
   return `<div class="pg-head"><div><h2>${t('receiving')}</h2><p>${t('recvSub')}</p></div><div class="row"><button class="btn" data-go="recvReport">${ic('file')}${t('recvReport')}</button></div></div>
@@ -2031,7 +2032,7 @@ function recvReportHtml(){const {f,L,c}=recvReportData();
 /* ===================== purchase prices ===================== */
 function ppRows(f){const q=normAr(f.q||''),qn=String(f.q||'').trim();const num=/^[0-9.,]+$/.test(qn)?qn.replace(',','.'):'';const rows=[];
   S.data.purchases.filter(d=>inRange(d.date,f)&&(!f.party||d.partyId===f.party)).forEach(d=>(d.lines||[]).forEach(l=>{if(!l.itemId)return;const it=byId('items',l.itemId)||{};
-    const name=lName(l)||iName(it)||'',code=l.code||it.code||'';
+    const name=lName(l)||iName(it)||'',code=lCode(l);
     if(q&&!num&&!(normAr(name).includes(q)||normAr(it.name||'').includes(q)||normAr(it.nameEn||'').includes(q)||String(code).includes(qn)))return;
     if(num&&!(fx(l.price).includes(num)||String(code).includes(num)||String(+l.price)===num))return;
     rows.push({d,l,name,code,unit:l.unit||it.unit||'',price:+l.price||0,qty:+l.qty||0})}));
@@ -2053,7 +2054,7 @@ function ppReportHtml(){const f=getF('pp');const R=ppRows(f);const one=f.from===
 /* ===================== purchases by item ===================== */
 function pbiData(){const td=today();const f=getF('pbi',{from:td,to:td,party:'',pm:''});
   const rows=[];S.data.purchases.filter(d=>inRange(d.date,f)&&(!f.party||d.partyId===f.party)&&(!f.pm||pmOf(d)===f.pm)).sort((a,b)=>a.date.localeCompare(b.date)||(a.no||0)-(b.no||0))
-   .forEach(d=>(d.lines||[]).forEach(l=>{if(!l.itemId)return;const it=byId('items',l.itemId)||{};rows.push({d,code:l.code||it.code||'',name:lName(l)||iName(it)||'',unit:l.unit||it.unit||'',qty:+l.qty||0,price:+l.price||0,total:rnd((+l.qty||0)*(+l.price||0)),pm:pmOf(d)})}));
+   .forEach(d=>(d.lines||[]).forEach(l=>{if(!l.itemId)return;const it=byId('items',l.itemId)||{};rows.push({d,code:lCode(l),name:lName(l)||iName(it)||'',unit:l.unit||it.unit||'',qty:+l.qty||0,price:+l.price||0,total:rnd((+l.qty||0)*(+l.price||0)),pm:pmOf(d)})}));
   const by={cash:0,benefit:0,transfer:0,credit:0};let tot=0;rows.forEach(r=>{tot+=r.total;by[r.pm]=(by[r.pm]||0)+r.total});return {f,rows,tot:rnd(tot),by}}
 function pbiHtml(){const {f,rows,tot,by}=pbiData();const one=f.from===f.to;
   const totals=[[t('totalItems'),String(rows.length)],[t('pm_cash'),fmt(by.cash)],[t('pm_benefit'),fmt(by.benefit)],...(by.transfer?[[t('pm_transfer'),fmt(by.transfer)]]:[]),...(by.credit?[[t('pm_credit'),fmt(by.credit)]]:[]),[t('totalPurch'),money(tot),1]];
@@ -2083,7 +2084,7 @@ function dayInvData(){const td=today();const f=getF('dinv',{from:td,to:td,pm:'',
 function dayInvHtml(){const {f,docs,lines,T,by}=dayInvData();
   const meta=[[t('date'),f.date],[t('dinvCount'),String(docs.length)],[t('itemsCountLbl'),String(lines.length)]];if(f.party)meta.push([t('supplier'),(byId('suppliers',f.party)||{}).name||'']);if(f.pm)meta.push([t('payMethod'),t('pm_'+f.pm)]);
   const cols=[{h:'#'},{h:t('code')},{h:t('item')},{h:t('unit')},{h:t('qty'),n:1},{h:t('price'),n:1},{h:t('total'),n:1},{h:t('supplier')},{h:t('payMethod')},{h:t('no')}];
-  const rows=lines.map(({d,l},i)=>[i+1,l.code||'',lName(l),l.unit||'',fq(l.qty),fmt(l.price),fmt(l.qty*l.price),partyName('supplier',d),t('pm_'+pmOf(d)),docNo('purchase',d)]);
+  const rows=lines.map(({d,l},i)=>[i+1,lCode(l),lName(l),l.unit||'',fq(l.qty),fmt(l.price),fmt(l.qty*l.price),partyName('supplier',d),t('pm_'+pmOf(d)),docNo('purchase',d)]);
   const totals=[[t('subNet'),money(T.sub)]];if(T.disc)totals.push([t('discount'),money(T.disc)]);if(T.tax)totals.push([t('tax'),money(T.tax)]);
   PPM.forEach(m=>{if(by[m]||m==='cash'||m==='benefit')totals.push([t('pm_'+m),money(by[m]||0)])});
   totals.push([t('grand'),money(T.total),1],[t('paid'),money(T.paid)]);if(T.rem)totals.push([t('remaining'),money(T.rem)]);
@@ -2096,7 +2097,7 @@ PAGES.dayInvoice={html(){const {f,docs,lines,T,by}=dayInvData();const td=today()
    <div style="display:flex;align-items:flex-end">${f.date!==td?`<button type="button" class="btn sm" data-act="dayInvToday">${t('ppToday')}</button>`:''}</div></div></div>
   <div class="card"><div class="kpi-row pbi-k"><div class="hl"><span>${t('grand')}</span><b>${fmt(T.total)}</b></div><div><span>${t('dinvCount')}</span><b>${docs.length}</b></div><div><span>${t('itemsCountLbl')}</span><b>${lines.length}</b></div>${PPM.filter(m=>by[m]||m==='cash'||m==='benefit').map(m=>`<div><span>${t('pm_'+m)}</span><b>${fmt(by[m]||0)}</b></div>`).join('')}</div>
   ${lines.length?`<div class="tbl-wrap"><table class="t compact pbi-t"><thead><tr><th>${t('item')}</th><th>${t('unit')}</th><th class="n">${t('qty')}</th><th class="n">${t('price')}</th><th class="n">${t('total')}</th><th class="hide-sm">${t('supplier')}</th><th class="hide-sm">${t('payMethod')}</th></tr></thead><tbody>
-   ${lines.map(({d,l})=>`<tr class="click" data-act="recvOpen" data-id="${d.id}"><td><b>${h(lName(l))}</b><div class="muted small"><span dir="ltr">${h(l.code||'')}</span> · ${h(docNo('purchase',d))}</div><div class="muted small show-sm">${h(partyName('supplier',d))} · ${t('pm_'+pmOf(d))}</div></td><td>${h(l.unit||'')}</td><td class="n">${fq(l.qty)}</td><td class="n">${fmt(l.price)}</td><td class="n"><b>${fmt(l.qty*l.price)}</b></td><td class="hide-sm">${h(partyName('supplier',d))}</td><td class="hide-sm">${t('pm_'+pmOf(d))}</td></tr>`).join('')}
+   ${lines.map(({d,l})=>`<tr class="click" data-act="recvOpen" data-id="${d.id}"><td><b>${h(lName(l))}</b><div class="muted small"><span dir="ltr">${h(lCode(l))}</span> · ${h(docNo('purchase',d))}</div><div class="muted small show-sm">${h(partyName('supplier',d))} · ${t('pm_'+pmOf(d))}</div></td><td>${h(l.unit||'')}</td><td class="n">${fq(l.qty)}</td><td class="n">${fmt(l.price)}</td><td class="n"><b>${fmt(l.qty*l.price)}</b></td><td class="hide-sm">${h(partyName('supplier',d))}</td><td class="hide-sm">${t('pm_'+pmOf(d))}</td></tr>`).join('')}
    </tbody><tfoot><tr><td colspan="4">${t('subNet')}</td><td class="n">${fmt(T.sub)}</td><td class="hide-sm" colspan="2"></td></tr></tfoot></table></div>`:`<div class="empty">${t('noData')}</div>`}</div>`;}};
 
 /* ===================== day close ===================== */
