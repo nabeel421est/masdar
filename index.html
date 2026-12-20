@@ -716,7 +716,7 @@ faTitle:['أنشئ حساب المدير','Create the admin account'],faIntro:['
 reports:['التقارير','Reports'],profit:['تقرير الأرباح','Profit report'],dailyClose:['إقفال اليوم','Day close'],expenses:['المصروفات','Expenses'],audit:['سجل التعديلات','Activity log'],
 netSales:['صافي المبيعات','Net sales'],cogs:['تكلفة المبيعات','Cost of sales'],grossProfit:['مجمل الربح','Gross profit'],netProfit:['صافي الربح','Net profit'],margin:['الهامش','Margin'],avgCost:['متوسط التكلفة','Average cost'],byItem:['حسب الصنف','By item'],byInvoice:['حسب الفاتورة','By invoice'],soldQty:['الكمية المباعة','Qty sold'],revenue:['الإيراد','Revenue'],profitNote:['التكلفة = متوسط سعر الشراء المرجّح لكل صنف (قبل الضريبة)، وإن لم توجد مشتريات فسعر الشراء في بطاقة الصنف. المرتجعات تُخصم.','Cost = weighted average purchase price per item (before tax), or the item card cost if there are no purchases. Returns are deducted.'],returnsW:['المرتجعات','Returns'],
 category:['التصنيف','Category'],newExpense:['مصروف جديد','New expense'],expCats:['تصنيفات المصروفات','Expense categories'],expCatsHint:['افصل بينها بفاصلة','Separate with commas'],byCategory:['حسب التصنيف','By category'],expTotal:['إجمالي المصروفات','Total expenses'],expNote:['المصروف = سند صرف لجهة «أخرى / مصروفات».','An expense is a payment voucher to “Other / expenses”.'],
-excel:['Excel','Excel'],xlsSaved:['تم حفظ ملف Excel','Excel file saved'],
+excel:['Excel','Excel'],csvSaved:['تم حفظ ملف CSV','CSV file saved'],xlsSaved:['تم حفظ ملف Excel','Excel file saved'],
 backupDue:['لم تُنزَّل نسخة احتياطية منذ {d} يوماً. نزّل نسخة واحفظها في مكان آمن.','No backup downloaded for {d} days. Download one and keep it somewhere safe.'],backupNever:['لم تُنزَّل أي نسخة احتياطية بعد. نزّل نسخة واحفظها في مكان آمن.','No backup downloaded yet. Download one and keep it somewhere safe.'],backupNow:['تنزيل نسخة الآن','Download backup'],lastBackup:['آخر نسخة احتياطية','Last backup'],
 dcSales:['مبيعات اليوم حسب طريقة الدفع','Sales by payment method'],dcCash:['حركة النقد في الصندوق','Cash drawer movement'],cashSales:['مبيعات نقدية','Cash sales'],cashReceipts:['مقبوضات نقدية','Cash receipts'],cashPayments:['مدفوعات نقدية (سندات صرف)','Cash payments (vouchers)'],cashRefunds:['مبالغ مردودة للعملاء','Refunds to customers'],cashPurch:['مدفوع على مشتريات','Paid on purchases'],cashPurchRet:['مسترد من موردين','Refunds from suppliers'],expectedCash:['النقد المتوقع في الصندوق','Expected cash in drawer'],actualCash:['النقد الفعلي (بعد العدّ)','Actual cash (counted)'],cashDiff:['الفرق','Difference'],dcVouchers:['السندات','Vouchers'],dcNote:['يُحسب النقد من المبيعات النقدية وسندات القبض والصرف النقدية فقط (لا يشمل بنفت والتحويل والبطاقة).','Cash counts only cash sales and cash vouchers (not BenefitPay, bank or card).'],
 creditLimit:['حد الائتمان','Credit limit'],creditLimitHint:['0 = بلا حد','0 = no limit'],overLimit:['هذه الفاتورة تتجاوز حد الائتمان للعميل','This invoice exceeds the customer’s credit limit'],overLimitBlock:['لا يمكن الحفظ: تجاوز حد الائتمان. اطلب من المدير.','Cannot save: credit limit exceeded. Ask an admin.'],newBalance:['الرصيد بعد الفاتورة','Balance after invoice'],limitW:['الحد','Limit'],
@@ -1184,7 +1184,7 @@ function openPreview({title,html,filename,phone='',message='',variants=null}){
   openModal(`<div class="mh"><h3>${h(title)}</h3><button class="btn icon ghost" data-act="close">✕</button></div>
   <div class="mb">${variants?`<div class="pv-kind"><span>${t('invoiceKind')}</span><div class="seg" id="pvKind">${variants.map((v,i)=>`<button type="button" class="${i===0?'on':''}" data-vi="${i}">${h(v.label)}</button>`).join('')}</div></div>`:''}<div class="pv-wrap" id="pvWrap"><div class="pv-fit" id="pvFit"><div class="pv-paper" id="pvPaper">${html}</div></div></div>
   <div class="row" style="margin-top:14px;justify-content:space-between">
-    <div class="row"><button class="btn primary" id="pvPdf">${ic('pdf')}${t('downloadPdf')}</button><button class="btn xls" id="pvXls">${ic('file')}${t('excel')}</button></div>
+    <div class="row"><button class="btn primary" id="pvPdf">${ic('pdf')}${t('downloadPdf')}</button><button class="btn xls" id="pvXls">${ic('file')}${t('excel')}</button><button class="btn" id="pvCsv">${ic('file')}CSV</button></div>
     <div class="row" style="flex:1;justify-content:flex-end;min-width:260px"><input id="pvPhone" style="max-width:220px" placeholder="${t('waPhone')}" value="${h(phone)}" inputmode="tel"><button class="btn wa" id="pvWa">${ic('wa')}${t('sendWa')}</button></div>
   </div><div id="pvStep"></div></div>`,'wide');
   fitPreview();requestAnimationFrame(fitPreview);
@@ -1195,6 +1195,7 @@ function openPreview({title,html,filename,phone='',message='',variants=null}){
   const doSave=async()=>{try{await saveFile(filename,blob);toast(t('pdfSaved'),'ok');return true}catch(e){toast(e&&e.code==='declined'?t('pdfDeclined'):t('pdfFail'),'err');return false}};
   $('#pvPdf').onclick=async e=>{if(await build(e.currentTarget))await doSave()};
   $('#pvXls').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await exportXls(html,filename.replace(/\.pdf$/,''))}finally{b.disabled=false}};
+  $('#pvCsv').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await exportCsv(html,filename.replace(/\.pdf$/,''))}finally{b.disabled=false}};
   $('#pvWa').onclick=async e=>{const okPdf=!!await build(e.currentTarget);if(okPdf)await doSave();
     const ph=$('#pvPhone').value;const msg=((variants&&variants[vi].message)||message||title)+(okPdf?'\n'+t('wa_msg_doc')+': '+filename:'')+'\n— '+coName();
     $('#pvStep').innerHTML=`<div class="wa-step">${okPdf?`<ol><li>${t('waStep1')} <b dir="ltr">${h(filename)}</b></li><li>${t('waStep2')}</li><li class="muted">${t('waStep3')}</li></ol>`:`<div class="neg small">${t('pdfFail')}</div>`}
@@ -2090,7 +2091,7 @@ function dayInvHtml(){const {f,docs,lines,T,by}=dayInvData();
   totals.push([t('grand'),money(T.total),1],[t('paid'),money(T.paid)]);if(T.rem)totals.push([t('remaining'),money(T.rem)]);
   return repHtml({title:t('dayInvTitle'),meta,tables:[{cols,rows}],totals,sign:true})}
 PAGES.dayInvoice={html(){const {f,docs,lines,T,by}=dayInvData();const td=today();
-  return `<div class="pg-head"><div><h2>${t('dayInvoice')}</h2><p>${t('dayInvSub')}</p></div><div class="row"><button class="btn primary" data-act="dayInvOpen">${ic('pdf')}${t('showInvoice')}</button></div></div>
+  return `<div class="pg-head"><div><h2>${t('dayInvoice')}</h2><p>${t('dayInvSub')}</p></div><div class="row"><button class="btn" data-act="dayInvCsv">${ic('file')}CSV</button><button class="btn primary" data-act="dayInvOpen">${ic('pdf')}${t('showInvoice')}</button></div></div>
   <div class="card"><div class="grid g4 v-f">${fld(t('date'),`<input type="date" data-filter="dinv:date" value="${h(f.date)}">`)}
    ${fld(t('supplier'),`<select data-filter="dinv:party" data-search>${opt('',t('all'),f.party)}${partyOpts('supplier',f.party)}</select>`)}
    ${fld(t('payMethod'),`<select data-filter="dinv:pm">${opt('',t('all'),f.pm)}${PPM.map(m=>opt(m,t('pm_'+m),f.pm)).join('')}</select>`)}
@@ -2166,6 +2167,12 @@ async function exportXls(html,name){const A=repToAoa(html);name=safeName(name);
     else{const csv='﻿'+A.map(r=>r.map(v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');await saveFile(name+'.csv',new Blob([csv],{type:'text/csv;charset=utf-8'}))}
     toast(t('xlsSaved'),'ok')}catch(e){toast(e&&e.code==='declined'?t('pdfDeclined'):t('saveFailed'),'err')}}
 
+function csvLine(r){return r.map(v=>{v=String(v==null?'':v).replace(/\s+/g,' ').trim();if(/^\d{10,}$/.test(v))return '"=""'+v+'"""';return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}
+async function exportCsv(html,name){name=safeName(name);const box=document.createElement('div');box.innerHTML=html;const A=[];
+  box.querySelectorAll('table.rep-t, .rep80 table').forEach((tb,k)=>{if(k)A.push([]);tb.querySelectorAll('tr').forEach(tr=>A.push([...tr.children].map(c=>cellVal(c.textContent))))});
+  if(!A.length)A.push(...repToAoa(html));
+  try{await saveFile(name+'.csv',new Blob(['\ufeff'+A.map(csvLine).join('\r\n')],{type:'text/csv;charset=utf-8'}));toast(t('csvSaved'),'ok')}catch(e){toast(e&&e.code==='declined'?t('pdfDeclined'):t('saveFailed'),'err')}}
+
 /* ===================== global search ===================== */
 function openSearch(){openModal(`<div class="mh"><h3>${t('gSearch')}</h3><button class="btn icon ghost" data-act="close">✕</button></div><div class="mb"><div class="isearch-box">${ic('search')}<input id="gsInput" autocomplete="off" placeholder="${t('gSearchPh')}" enterkeyhint="search"></div><div class="gs-res" id="gsRes"><div class="muted small">${t('typeMore')}</div></div></div>`);
   const inp=$('#gsInput');inp.focus();inp.addEventListener('input',()=>paintSearch(inp.value))}
@@ -2197,6 +2204,7 @@ const ACT={
   addLine(){S.draft.lines.push({itemId:'',unit:'',factor:1,qty:1,price:0});render();const sel=$$('[data-l$=":itemId"]').pop();sel&&sel.focus()},
   rmLine(el){S.draft.lines.splice(+el.dataset.i,1);render()},
   quickItem(){quickItemForm()},
+  dayInvCsv(){const {f}=dayInvData();exportCsv(dayInvHtml(),t('dayInvTitle')+' '+f.date)},
   dayInvToday(){getF('dinv').date=today();render()},
   dayInvOpen(){const {f,T}=dayInvData();openPreview({title:t('dayInvTitle')+' '+f.date,html:dayInvHtml(),filename:t('dayInvTitle')+' '+f.date,message:`${t('dayInvTitle')} — ${f.date}\n${t('grand')}: ${money(T.total)}`})},
   pbiToday(){const F=getF('pbi');F.from=F.to=today();render()},
