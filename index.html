@@ -686,7 +686,7 @@ hideZero:['إخفاء الأرصدة الصفرية','Hide zero balances'],kind:
 amount:['المبلغ','Amount'],method:['طريقة الدفع','Method'],cash:['نقداً','Cash'],bank:['تحويل بنكي','Bank transfer'],benefit:['بنفت','BenefitPay'],transfer:['تحويل','Transfer'],cheque:['شيك','Cheque'],card:['بطاقة','Card'],
 partyType:['نوع الحساب','Account type'],other:['أخرى / مصروفات','Other / expenses'],receivedFrom:['استلمنا من','Received from'],paidTo:['صرفنا إلى','Paid to'],
 voucherList:['السندات المسجلة','Recorded vouchers'],
-code:['الكود','Code'],cost:['سعر الشراء','Purchase price'],nameAr:['اسم الصنف (عربي)','Item name (Arabic)'],nameEn:['اسم الصنف (إنجليزي)','Item name (English)'],baseUnit:['الوحدة الأساسية','Base unit'],otherUnits:['وحدات أخرى','Other units'],addUnit:['إضافة وحدة','Add unit'],unitName:['اسم الوحدة','Unit name'],factor:['معامل التحويل','Conversion factor'],units:['الوحدات','Units'],autoCode:['رقم عشوائي من 12 خانة يُولَّد تلقائياً ولا يتكرر','Random unique 12-digit number, generated automatically'],newCode:['توليد كود آخر','Generate another code'],factorHint:['معامل التحويل = عدد الوحدات الأساسية في هذه الوحدة. مثال: إذا كانت الوحدة الأساسية «حبة» والكرتون فيه 12 حبة، فالمعامل 12.','Conversion factor = how many base units this unit holds. Example: if the base unit is “pcs” and a carton holds 12, the factor is 12.'],unitErr:['تحقق من الوحدات: اسم الوحدة مطلوب، والمعامل أكبر من صفر، ولا يتكرر اسم الوحدة','Check the units: a name is required, the factor must be above zero, and names must not repeat'],codeExists:['كود الصنف مستخدم لصنف آخر','This item code is already used'],stockInBase:['الأرصدة والجرد بالوحدة الأساسية','Stock and counts are kept in the base unit'],itemData:['بيانات الصنف','Item details'],stockData:['المخزون','Stock'],salePrice:['سعر البيع','Sale price'],openingQty:['الكمية الافتتاحية','Opening qty'],minQty:['حد الطلب','Reorder level'],
+code:['الكود','Code'],cost:['سعر الشراء','Purchase price'],nameAr:['اسم الصنف (عربي)','Item name (Arabic)'],nameEn:['اسم الصنف (إنجليزي)','Item name (English)'],baseUnit:['الوحدة الأساسية','Base unit'],otherUnits:['وحدات أخرى','Other units'],addUnit:['إضافة وحدة','Add unit'],unitName:['اسم الوحدة','Unit name'],factor:['معامل التحويل','Conversion factor'],units:['الوحدات','Units'],autoCode:['يُولَّد تلقائياً (12 رقماً) ويمكنك تعديله أو مسح باركود الصنف','Generated automatically (12 digits); you can edit it or scan the item barcode'],codeReq:['أدخل رقم الصنف (الباركود)','Enter the item code (barcode)'],newCode:['توليد كود آخر','Generate another code'],factorHint:['معامل التحويل = عدد الوحدات الأساسية في هذه الوحدة. مثال: إذا كانت الوحدة الأساسية «حبة» والكرتون فيه 12 حبة، فالمعامل 12.','Conversion factor = how many base units this unit holds. Example: if the base unit is “pcs” and a carton holds 12, the factor is 12.'],unitErr:['تحقق من الوحدات: اسم الوحدة مطلوب، والمعامل أكبر من صفر، ولا يتكرر اسم الوحدة','Check the units: a name is required, the factor must be above zero, and names must not repeat'],codeExists:['كود الصنف مستخدم لصنف آخر','This item code is already used'],stockInBase:['الأرصدة والجرد بالوحدة الأساسية','Stock and counts are kept in the base unit'],itemData:['بيانات الصنف','Item details'],stockData:['المخزون','Stock'],salePrice:['سعر البيع','Sale price'],openingQty:['الكمية الافتتاحية','Opening qty'],minQty:['حد الطلب','Reorder level'],
 stockQty:['الرصيد','On hand'],stockValue:['قيمة المخزون','Stock value'],status:['الحالة','Status'],low:['منخفض','Low'],out:['نفد','Out'],okS:['متوفر','OK'],
 editItem:['تعديل صنف','Edit item'],itemsReport:['تقرير المخزون','Inventory report'],
 systemQty:['الرصيد الدفتري','System qty'],actualQty:['الجرد الفعلي','Counted qty'],diff:['الفرق','Difference'],approveCount:['اعتماد الجرد','Post stock count'],
@@ -1561,17 +1561,18 @@ function quickItemForm(){
    ${fld(t('nameAr'),`<input data-it="name" dir="rtl" required value="${h(d.name)}" placeholder="${isAr()?'خيار':'Cucumber'}"><div class="small tr-status" id="trStatus"></div>`,1)}
    ${fld(t('nameEn'),`<input data-it="nameEn" dir="ltr" value="${h(d.nameEn)}" placeholder="Cucumber"><div class="small tr-status" id="trStatusEn"></div>`)}
    ${fld(t('baseUnit'),`<input data-it="unit" list="unitsDl" required value="${h(d.unit)}"><datalist id="unitsDl">${unitList}</datalist>`,1)}
-   ${fld(t('code'),`<input value="${h(d.code)}" readonly dir="ltr">`)}
+   ${fld(t('code'),`<div class="row" style="flex-wrap:nowrap;gap:8px"><input data-it="code" dir="ltr" inputmode="numeric" autocomplete="off" required value="${h(d.code)}" style="flex:1;letter-spacing:1px"><button type="button" class="btn icon" data-act="newCode" title="${t('newCode')}">↻</button></div>`)}
    ${fld(t('cost'),`<input type="number" step="any" min="0" class="money" data-it="cost" inputmode="decimal" placeholder="${fx(0)}">`)}
    ${fld(t('salePrice'),`<input type="number" step="any" min="0" class="money" data-it="price" inputmode="decimal" placeholder="${fx(0)}">`)}
   </div><div style="font-weight:700;margin:16px 0 8px">${t('otherUnits')}</div><div id="qiUnitBox">${qiUnitsHtml()}</div><div class="small muted" style="margin-top:6px">${t('factorHint')}</div>
   <p class="small muted" style="margin:10px 0 0">${t('quickItemHint')}</p></div><div class="mf"><button type="button" class="btn" data-act="close">${t('cancel')}</button><button class="btn primary">${ic('check')}${t('quickItemSave')}</button></div></form>`);
   $('#qiForm').onsubmit=async e=>{e.preventDefault();const q=S.itemDraft;if(!q||!q._quick)return;
     const name=String(q.name||'').trim(),unit=String(q.unit||'').trim();if(!name||!unit)return toast(t('fillReq'),'err');
+    q.code=String(q.code||'').trim();if(!q.code)return toast(t('codeReq'),'err');
     const units=q.units.filter(u=>String(u.name).trim()||String(u.factor).trim()).map(u=>({name:String(u.name).trim(),factor:+u.factor||0,price:+u.price||0,cost:+u.cost||0,barcode:String(u.barcode||'').trim()}));const names=[unit,...units.map(u=>u.name)];
     if(units.some(u=>!u.name||!(u.factor>0))||new Set(names).size!==names.length)return toast(t('unitErr'),'err');
     if(bcDup('',q.code,units))return toast(t('barcodeDup'),'err');
-    if(S.data.items.some(x=>x.code===q.code))q.code=nextItemCode();const st=settings();
+    const st=settings();
     const rec={id:uid(),code:q.code,name,nameEn:String(q.nameEn||'').trim(),unit,price:+q.price||0,cost:+q.cost||0,units,minQty:0,openingQty:0,notes:'',taxable:st.itemTaxable!==false,taxRate:+st.taxRate||0,taxIncl:false,createdAt:Date.now()};
     const btn=e.target.querySelector('.btn.primary');btn.disabled=true;
     try{await Store.save('items',rec)}catch(err){btn.disabled=false;return}
@@ -1649,7 +1650,7 @@ PAGES.itemForm={html(){
   <div class="ipv" id="ipv">${itemPreviewHtml(d)}</div>
   <datalist id="unitsDl">${unitList}</datalist>
   ${sec('s-em','tag',t('itemData'),`<div class="grid g3">
-    ${fld(t('code'),`<div class="code-box"><input readonly dir="ltr" value="${h(d.code)}">${d.id?'':`<button type="button" class="btn icon" data-act="newCode" title="${t('newCode')}">↻</button>`}</div><span class="small muted">${t('autoCode')}</span>`)}
+    ${fld(t('code'),`<div class="code-box"><input data-it="code" dir="ltr" inputmode="numeric" autocomplete="off" required value="${h(d.code)}"><button type="button" class="btn icon" data-act="newCode" title="${t('newCode')}">↻</button></div><span class="small muted">${t('autoCode')}</span>`)}
     ${fld(t('nameEn'),`<input data-it="nameEn" dir="ltr" value="${h(d.nameEn)}" enterkeyhint="next" autocapitalize="words" placeholder="Cucumber"><div class="small tr-status" id="trStatusEn">${d._trMsgEn||''}</div><div class="small muted">${t('trHint')} · <a data-act="translateNow" style="cursor:pointer;font-weight:600">${t('translateNow')}</a></div>`)}
     ${fld(t('nameAr'),`<input data-it="name" dir="rtl" value="${h(d.name)}" placeholder="${isAr()?'خيار':'Arabic name'}"><div class="small tr-status" id="trStatus">${d._trMsg||''}</div>`,1)}
   </div>`)}
@@ -1750,11 +1751,11 @@ function openItem(it){
 async function saveItem(){
   const d=S.itemDraft;const name=String(d.name).trim(),unit=String(d.unit).trim();
   if(!name||!unit)return toast(t('fillReq'),'err');
+  d.code=String(d.code||'').trim();if(!d.code)return toast(t('codeReq'),'err');
   const units=d.units.filter(u=>String(u.name).trim()||String(u.factor).trim()).map(u=>({name:String(u.name).trim(),factor:+u.factor||0,price:+u.price||0,cost:+u.cost||0,barcode:String(u.barcode||'').trim()}));
   const names=[unit,...units.map(u=>u.name)];
   if(units.some(u=>!u.name||!(u.factor>0))||new Set(names).size!==names.length)return toast(t('unitErr'),'err');
   if(bcDup(d.id,d.code,units))return toast(t('barcodeDup'),'err');
-  if(S.data.items.some(x=>x.code===d.code&&x.id!==d.id))d.code=nextItemCode();
   const old=d.id?byId('items',d.id)||{}:{};
   const rec=Object.assign({},old,{id:d.id||uid(),code:d.code,name,nameEn:String(d.nameEn).trim(),unit,price:+d.price||0,cost:+d.cost||0,units,minQty:+d.minQty||0,openingQty:+d.openingQty||0,notes:String(d.notes).trim(),taxable:!!d.taxable,taxRate:+d.taxRate||0,taxIncl:d.taxIncl==='1',createdAt:old.createdAt||Date.now()});
   try{await Store.save('items',rec)}catch(err){return}
@@ -2247,7 +2248,7 @@ const ACT={
   setPay(el){const d=S.draft;if(!d)return;const m=el.dataset.m;const was=d.payMethod;d.payMethod=m;S.payErr=false;if(m==='credit'&&was!=='credit')d.paid=0;render();if(m==='credit'&&!d.partyId)markNeed($('[data-f="partyId"]'))},
   translateNow(){autoTranslate(true)},
   addSearchItem(el){addItemToDraft(el.dataset.id,el.dataset.unit)},
-  newCode(){S.itemDraft.code=nextItemCode();render()},
+  newCode(){const d=S.itemDraft;if(!d)return;d.code='';d.code=nextItemCode();S.dirty=true;const inp=$('[data-it="code"]');if(inp)inp.value=d.code;else render()},
   async itemDel(el){if(!isAdmin())return toast(t('noPerm'),'err');if(itemUsed(el.dataset.id))return toast(t('cantDelUsed'),'err');if(!await confirmDlg(t('confirmDel'),1))return;try{await Store.remove('items',el.dataset.id);toast(t('deleted'),'ok');render()}catch(e){}},
   saveCount(){saveCount()},
   openCount(el){const x=byId('counts',el.dataset.id);if(x)openCount(x)},
