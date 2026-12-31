@@ -322,7 +322,12 @@ select.need{border-color:var(--ruby)!important;box-shadow:0 0 0 3px rgba(168,50,
 .rep80 .r8kv{display:flex;justify-content:space-between;gap:8px}.rep80 .big{font-weight:800;font-size:15px}.rep80 img{max-height:54px;max-width:140px}
 .pv-paper>.rep80{flex:0 0 auto}
 .pv-paper.narrow{width:340px!important;min-height:0!important}.pv-paper.narrow>.rep80{margin:12px auto}
-.role-staff [data-act=itemDel],.role-staff [data-act=partyDel],.role-staff [data-act=itemEdit],.role-staff [data-go=itemForm],.role-staff [data-go=doc-purchase]{display:none!important}
+.perm-grid{display:grid;gap:6px}.perm-g{font-weight:700;color:var(--gold,#b8860b);margin-top:10px;font-size:13px}
+.perm-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--line,#e3e6ee);border-radius:10px}
+.perm-row b{font-size:14px}.perm-acts{display:flex;flex-wrap:wrap;gap:6px}
+.perm-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;border:1px solid var(--line,#d9dde6);font-size:13px;cursor:pointer;user-select:none}
+.perm-chip input{margin:0}.perm-chip.on{background:rgba(30,58,138,.08);border-color:#1e3a8a;color:#1e3a8a}
+.np-items-delete [data-act=itemDel],.np-items-edit [data-act=itemEdit],.np-items-edit [data-act=bulkTax],.np-items-add [data-go=itemForm],.np-purchases-add [data-go=doc-purchase],.np-sales-add [data-go=doc-sale],.np-issues-add [data-go=doc-issue],.np-salesReturns-add [data-go=doc-salesReturn],.np-purchaseReturns-add [data-go=doc-purchaseReturn],.np-customers-delete [data-act=partyDel][data-kind=customer],.np-suppliers-delete [data-act=partyDel][data-kind=supplier],.np-receiving-receive [data-act=recvLine],.np-receiving-receive [data-act=recvAllBtn]{display:none!important}
 .btn.xls{background:linear-gradient(135deg,#1d556f,#0f384d);color:#fff;border-color:transparent}
 .gs-res{display:grid;gap:6px;margin-top:12px;max-height:60vh;overflow:auto}.gs-res .gs{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:#fafbfc}
 .gs-res .gs:hover{border-color:var(--acc-solid,#1f3f8a)}.gs-res .gs b{flex:1;min-width:0}.gs-res .gs svg{width:18px;height:18px;flex:none}
@@ -662,7 +667,12 @@ wrongLogin:['اسم المستخدم أو كلمة المرور غير صحيح�
 feat1:['حسابات العملاء والموردين وكشوف الحساب','Customer & supplier accounts and statements'],feat2:['فواتير المبيعات والمشتريات والمرتجعات','Sales, purchases and returns'],feat3:['تقارير PDF ومشاركة عبر واتساب','PDF reports shared via WhatsApp'],
 logout:['خروج','Sign out'],hello:['مرحباً','Welcome'],hideMenu:['إخفاء القائمة','Hide menu'],showMenu:['إظهار القائمة','Show menu'],lang:['English','العربية'],
 dashboard:['لوحة التحكم','Dashboard'],accounts:['الحسابات','Accounts'],inventory:['المخزون','Inventory'],sales:['المبيعات','Sales'],purchases:['المشتريات','Purchases'],settings:['الإعدادات','Settings'],
-statement:['كشف حساب','Account statement'],payment:['سند صرف','Payment voucher'],clearFilters:['مسح الفلاتر','Clear filters'],sbSubUser:['ادخل باسم المستخدم أو البريد وكلمة المرور','Sign in with your username or email and password'],idLabel:['اسم المستخدم أو البريد','Username or email'],fn_session:['انتهت جلستك على هذا الجهاز، ادخل من جديد','Your session on this device has ended, please sign in again'],sessionEnded:['انتهت جلستك على هذا الجهاز، ادخل من جديد','Your session on this device has ended, please sign in again'],samePass:['كلمة المرور الجديدة يجب أن تختلف عن الحالية','The new password must be different from the current one'],legacyWeak:['كلمة مرورك القديمة قصيرة جداً. اطلب من المالك تعيين كلمة جديدة لك','Your old password is too short. Ask the owner to set a new one'],
+statement:['كشف حساب','Account statement'],payment:['سند صرف','Payment voucher'],clearFilters:['مسح الفلاتر','Clear filters'],sbSubUser:['ادخل باسم المستخدم أو البريد وكلمة المرور','Sign in with your username or email and password'],idLabel:['اسم المستخدم أو البريد','Username or email'],perm_sales:['فواتير المبيعات','Sales invoices'],perm_issues:['سندات الصرف المخزني','Stock issues'],perm_salesReturns:['مرتجعات المبيعات','Sales returns'],perm_purchases:['فواتير المشتريات','Purchase invoices'],perm_purchaseReturns:['مرتجعات المشتريات','Purchase returns'],perm_receipts:['سندات القبض','Receipt vouchers'],perm_payments:['سندات الصرف','Payment vouchers'],perm_customers:['العملاء وأرصدتهم','Customers & balances'],perm_suppliers:['الموردون وأرصدتهم','Suppliers & balances'],perm_statement:['كشف الحساب','Account statement'],perm_items:['الأصناف','Items'],perm_stockCount:['الجرد','Stock count'],perm_receiving:['الاستلام والتسليم','Receiving & delivery'],perm_prices:['الأسعار وتقارير الأسعار','Prices & price reports'],perm_dailyClose:['الإغلاق اليومي','Daily close'],perm_reports:['تقارير الأرباح والمصروفات','Profit & expense reports'],perm_audit:['سجل النشاط','Activity log'],perm_settings:['إعدادات الشركة','Company settings'],perm_backup:['النسخ الاحتياطي','Backup'],perm_users:['إدارة المستخدمين','User management'],permTitle:['صلاحيات المستخدم','User permissions'],permHint:['حدّد ما يراه هذا المستخدم وما يستطيع فعله. الأقسام التي لا يملك فيها «عرض» لا تظهر له.','Choose what this user sees and can do. Sections without "View" are hidden from them.'],
+permLocked:['لا يمكن تعديل هذه الصلاحيات هنا.','These permissions cannot be changed here.'],permOwnerAll:['المالك يملك كل الصلاحيات دائماً.','The owner always has every permission.'],
+permTplStaff:['قالب موظف','Staff template'],permTplAdmin:['قالب مدير','Admin template'],permTplNone:['إلغاء الكل','Clear all'],permSystem:['النظام','System'],
+permCustom:['مخصّصة','Custom'],permAll:['كل الصلاحيات','All permissions'],permSections:['{n} من {t} أقسام','{n} of {t} sections'],
+pa_view:['عرض','View'],pa_add:['إضافة','Add'],pa_edit:['تعديل','Edit'],pa_delete:['حذف','Delete'],pa_receive:['تأكيد الاستلام','Confirm receiving'],pa_export:['تصدير','Export'],pa_import:['استيراد','Import'],pa_manage:['إدارة','Manage'],
+fn_bad_perms:['الصلاحيات المرسلة غير صالحة','Invalid permissions'],fn_session:['انتهت جلستك على هذا الجهاز، ادخل من جديد','Your session on this device has ended, please sign in again'],sessionEnded:['انتهت جلستك على هذا الجهاز، ادخل من جديد','Your session on this device has ended, please sign in again'],samePass:['كلمة المرور الجديدة يجب أن تختلف عن الحالية','The new password must be different from the current one'],legacyWeak:['كلمة مرورك القديمة قصيرة جداً. اطلب من المالك تعيين كلمة جديدة لك','Your old password is too short. Ask the owner to set a new one'],
 accActive:['مفعّل','Active'],accDisabled:['موقوف','Disabled'],accEdit:['تعديل','Edit'],accDelQ:['حذف هذا المستخدم نهائياً؟ لن يستطيع الدخول بعد الآن.','Delete this user permanently? They will no longer be able to sign in.'],
 keepPassHint:['اتركها فارغة لعدم التغيير','leave empty to keep'],passShort8:['كلمة المرور 8 أحرف على الأقل','Password must be at least 8 characters'],
 roleHintSrv:['الصلاحيات تُطبَّق على الخادم: الموظف يرى البيانات ويضيف المبيعات والصرف والمرتجعات وسندات القبض والعملاء والأصناف الجديدة ويؤكد الاستلام، ولا يحذف ولا يعدّل المشتريات أو الإعدادات. المدير يدير كل شيء عدا المالكين وحذف السجل.','Roles are enforced on the server: staff can view data and add sales, issues, returns, receipts, customers and new items and confirm receiving, but cannot delete or change purchases or settings. Admins manage everything except owners and the activity log.'],
@@ -862,8 +872,8 @@ const SB={client:null,
     await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});return window.supabase},
   async get(){if(this.client)return this.client;const L=await this.lib();let rem=true;try{rem=localStorage.getItem('masdar-remember')!=='0'}catch(e){}this.client=L.createClient(SB_CFG.url,SB_CFG.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'masdar-sb-auth',storage:rem?window.localStorage:window.sessionStorage}});return this.client},
   async me(){const c=await this.get();const {data:ss}=await c.auth.getSession();const uid=ss&&ss.session&&ss.session.user&&ss.session.user.id;if(!uid)return null;
-    const {data,error}=await c.from('masdar_members').select('email,username,name,role,active').eq('user_id',uid).maybeSingle();if(error)throw error;if(!data||!data.active)return null;
-    return {u:data.username||data.email,email:data.email,name:data.name||data.username||data.email,role:data.role,sb:true}},
+    const {data,error}=await c.from('masdar_members').select('email,username,name,role,active,perms').eq('user_id',uid).maybeSingle();if(error)throw error;if(!data||!data.active)return null;
+    return {u:data.username||data.email,email:data.email,name:data.name||data.username||data.email,role:data.role,perms:data.perms||null,sb:true}},
   makeDb(c){
     const subs={},cache={};COLS.forEach(k=>cache[k]=new Map());let started=false;
     const emit=col=>{const f=subs[col];if(f)f.cb({docs:[...cache[col].entries()].map(([id,d])=>({id,data:()=>d}))})};
@@ -925,6 +935,9 @@ const Store={
   async _try(fn){try{return await fn()}catch(e){if(e&&e.code==='unavailable'){await new Promise(r=>setTimeout(r,500+Math.random()*700));return await fn()}throw e}},
   async save(col,rec){
     if(S.mode==='nocloud'){toast(t('cloudLost'),'err');throw {code:'nocloud'}}
+    if(S.user&&!S.sysWrite&&col!=='logs'){const ex=S.data[col].some(x=>x.id===rec.id);const k=permKey(col,rec);
+      const ok=col==='settings'?can('settings','edit'):(can(k,ex?'edit':'add')||(col==='purchases'&&ex&&can('receiving','receive')));
+      if(!ok){toast(t('noPerm'),'err');throw {code:'noperm'}}}
     rec=clone(rec);const arr=S.data[col];const i=arr.findIndex(x=>x.id===rec.id);const prev=i>=0?arr[i]:null;
     if(i>=0)arr[i]=rec;else arr.push(rec);
     if(this.db){try{await this._try(()=>this.db.collection(col).doc(rec.id).set(rec))}catch(e){
@@ -936,6 +949,7 @@ const Store={
   },
   async remove(col,id){
     if(S.mode==='nocloud'){toast(t('cloudLost'),'err');throw {code:'nocloud'}}
+    if(S.user&&!S.sysWrite){const r0=S.data[col].find(x=>x.id===id);if(!(col==='settings'?can('settings','edit'):can(permKey(col,r0),'delete'))){toast(t('noPerm'),'err');throw {code:'noperm'}}}
     const arr=S.data[col];const i=arr.findIndex(x=>x.id===id);const prev=i>=0?arr[i]:null;if(i>=0)arr.splice(i,1);
     if(this.db){try{await this._try(()=>this.db.collection(col).doc(id).delete())}catch(e){if(prev)arr.splice(i,0,prev);toast(t('saveFailed'),'err');throw e}}
     else this.persistLocal();
@@ -996,7 +1010,7 @@ async function doLogin(u,p){
   if(!users.length){if(u==='admin'&&p==='admin'){S.user={u:'admin',name:isAr()?'المدير':'Administrator',role:'admin',isDefault:true};return true}return false}
   const f=users.find(x=>x.u===u);const ok=f?await verifyPw(p,f.h):(await hashPw(p),false);
   if(f&&ok){S.user={u:f.u,name:f.name||f.u,role:f.role||'staff'};
-    if(!String(f.h).startsWith('pbkdf2$')){try{const cur0=clone(S.data.settings.find(x=>x.id==='main'));const nh=await hashPw(p);cur0.users=(cur0.users||[]).map(x=>x.u===f.u?Object.assign({},x,{h:nh}):x);await Store.save('settings',cur0)}catch(e){}}
+    if(!String(f.h).startsWith('pbkdf2$')){S.sysWrite=true;try{const cur0=clone(S.data.settings.find(x=>x.id==='main'));const nh=await hashPw(p);cur0.users=(cur0.users||[]).map(x=>x.u===f.u?Object.assign({},x,{h:nh}):x);await Store.save('settings',cur0)}catch(e){}S.sysWrite=false}
     return true}return false;
 }
 function saveSession(){try{if(S.user){const v=JSON.stringify(S.user);if(S.remember){localStorage.setItem('masdar-user',v);sessionStorage.removeItem('masdar-user');localStorage.setItem('masdar-remember','1');localStorage.setItem('masdar-last-user',S.user.u);S.lastUser=S.user.u}else{sessionStorage.setItem('masdar-user',v);localStorage.removeItem('masdar-user');localStorage.setItem('masdar-remember','0');localStorage.removeItem('masdar-last-user');S.lastUser=''}}else{sessionStorage.removeItem('masdar-user');localStorage.removeItem('masdar-user')}}catch(e){}}
@@ -1074,7 +1088,7 @@ function shellHtml(body){
   const nav=NAV.map(n=>n.k?(canSee(n.k)?n:null):(n.items.some(canSee)?Object.assign({},n,{items:n.items.filter(canSee)}):null)).filter(Boolean).map(n=>n.k?`<a class="${nk===n.k?'on':''}" data-go="${n.k}">${ic(n.icon)}${t(n.k)}</a>`:
     `<details data-grp="${n.g}" ${S.openGroup===n.g?'open':''}><summary>${ic(n.icon)}${t(n.g)}${ic('chev','chev')}</summary>${n.items.map(k=>`<a class="${nk===k?'on':''}" data-go="${k}">${t(k)}</a>`).join('')}</details>`).join('');
   const title=t(nk);const grp=g?t(g):'';
-  return `<div class="shell ${S.sideCollapsed?'collapsed':''} ${isAdmin()?'':'role-staff'}">
+  return `<div class="shell ${S.sideCollapsed?'collapsed':''} ${permClasses()}">
   <aside class="side" id="side"><div class="brand">${settings().logo?`<img class="brand-logo" src="${h(settings().logo)}" alt="">`:LOGO(42)}<div style="flex:1;min-width:0"><b>${t('app')}</b><small>${t('tagline')}</small></div><button class="side-x" data-act="sideToggle" title="${t('hideMenu')}" aria-label="${t('hideMenu')}">${ic('panel')}</button></div>
   <nav class="nav">${nav}</nav>
   <div class="side-foot"><span class="dot ${S.mode}"></span>${S.mode==='cloud'?t('storageCloud'):t('storageLocal')}</div></aside>
@@ -1276,9 +1290,9 @@ function openDoc(type,d){
   openPreview({title:t('doc_'+type)+' '+docNo(type,d),html:docReport(type,d),filename:t('doc_'+type)+' '+docNo(type,d),phone:p?p.phone:'',message:msg,variants});
   const mf=document.createElement('div');mf.className='mf';
   mf.innerHTML=`<span class="small muted" style="margin-inline-end:auto">${d.createdBy?h(d.createdBy):''}</span><button class="btn danger sm" id="dDel">${ic('trash')}${t('del')}</button><button class="btn sm" id="dEdit">${ic('pen')}${t('edit')}</button>`;
-  if(!isAdmin())return;$('#modal-root .dlg').appendChild(mf);
-  $('#dEdit').onclick=()=>{S.draft=Object.assign(clone(d),{type});if(hasPM(type)&&!S.draft.payMethod)S.draft.payMethod=pmOf(d);go('doc',type,true)};
-  $('#dDel').onclick=async()=>{if(!await confirmDlg(t('confirmDel'),1))return;try{await Store.remove(cfg.col,d.id);closeModal();toast(t('deleted'),'ok');render()}catch(e){}};
+  {const pk=permKey(cfg.col,d);const cE=can(pk,'edit'),cD=can(pk,'delete');if(!cE&&!cD)return;$('#modal-root .dlg').appendChild(mf);if(!cE)$('#dEdit').remove();if(!cD)$('#dDel').remove();}
+  if($('#dEdit'))$('#dEdit').onclick=()=>{S.draft=Object.assign(clone(d),{type});if(hasPM(type)&&!S.draft.payMethod)S.draft.payMethod=pmOf(d);go('doc',type,true)};
+  if($('#dDel'))$('#dDel').onclick=async()=>{if(!await confirmDlg(t('confirmDel'),1))return;try{await Store.remove(cfg.col,d.id);closeModal();toast(t('deleted'),'ok');render()}catch(e){}};
 }
 
 /* ===================== PAGES ===================== */
@@ -1564,9 +1578,9 @@ function voucherReport(v){
 function openVoucher(v){
   const p=v.partyType!=='other'&&v.partyId?byId(partyCol(v.partyType),v.partyId):null;const no=(v.kind==='receipt'?'RV-':'PV-')+pad(v.no);
   openPreview({title:t(v.kind)+' '+no,html:voucherReport(v),filename:t(v.kind)+' '+no,phone:p?p.phone:'',message:`${t(v.kind)} ${no} — ${v.date}\n${t('amount')}: ${money(v.amount)}`});
-  const mf=document.createElement('div');mf.className='mf';mf.innerHTML=`<button class="btn danger sm" id="vDel">${ic('trash')}${t('del')}</button><button class="btn sm" id="vEdit">${ic('pen')}${t('edit')}</button>`;if(!isAdmin())return;$('#modal-root .dlg').appendChild(mf);
-  $('#vEdit').onclick=()=>{S.vdraft=clone(v);go(v.kind,null,true)};
-  $('#vDel').onclick=async()=>{if(!await confirmDlg(t('confirmDel'),1))return;try{await Store.remove('vouchers',v.id);closeModal();toast(t('deleted'),'ok');render()}catch(e){}};
+  const mf=document.createElement('div');mf.className='mf';mf.innerHTML=`<button class="btn danger sm" id="vDel">${ic('trash')}${t('del')}</button><button class="btn sm" id="vEdit">${ic('pen')}${t('edit')}</button>`;{const pk=permKey('vouchers',v);const cE=can(pk,'edit'),cD=can(pk,'delete');if(!cE&&!cD)return;$('#modal-root .dlg').appendChild(mf);if(!cE)$('#vEdit').remove();if(!cD)$('#vDel').remove();}
+  if($('#vEdit'))$('#vEdit').onclick=()=>{S.vdraft=clone(v);go(v.kind,null,true)};
+  if($('#vDel'))$('#vDel').onclick=async()=>{if(!await confirmDlg(t('confirmDel'),1))return;try{await Store.remove('vouchers',v.id);closeModal();toast(t('deleted'),'ok');render()}catch(e){}};
 }
 
 /* ---- customers / suppliers ---- */
@@ -1831,12 +1845,12 @@ async function saveCount(){
 }
 function openCount(x){const html=repHtml({title:t('countDoc'),meta:[[t('no'),'CNT-'+pad(x.no)],[t('date'),x.date],[t('lines'),(x.lines||[]).length]],tables:[{cols:[{h:'#'},{h:t('code')},{h:t('name')},{h:t('unit')},{h:t('systemQty'),n:1},{h:t('actualQty'),n:1},{h:t('diff'),n:1}],rows:(x.lines||[]).map((l,i)=>[i+1,lCode(l),lName(l),l.unit,fq(l.system),fq(l.actual),fq(l.diff)])}],note:x.notes});
   openPreview({title:t('countDoc')+' CNT-'+pad(x.no),html,filename:t('countDoc')+' CNT-'+pad(x.no),message:t('countDoc')+' CNT-'+pad(x.no)+' — '+x.date});
-  const mf=document.createElement('div');mf.className='mf';mf.innerHTML=`<button class="btn danger sm" id="cDel">${ic('trash')}${t('del')}</button>`;if(!isAdmin())return;$('#modal-root .dlg').appendChild(mf);
+  const mf=document.createElement('div');mf.className='mf';mf.innerHTML=`<button class="btn danger sm" id="cDel">${ic('trash')}${t('del')}</button>`;if(!can('stockCount','delete'))return;$('#modal-root .dlg').appendChild(mf);
   $('#cDel').onclick=async()=>{if(!await confirmDlg(t('confirmDel'),1))return;try{await Store.remove('counts',x.id);closeModal();toast(t('deleted'),'ok');render()}catch(e){}};}
 
 /* ---- settings ---- */
 PAGES.settings={html(){
-  const s=settings();const isAdmin=window.isAdmin();
+  const s=settings();const isAdmin=can('settings','edit');const canBk=can('backup','export')||can('backup','import');
   return `<div class="pg-head"><div><h2>${t('settings')}</h2></div><div class="seg"><button class="${isAr()?'on':''}" data-act="setLang" data-l="ar">العربية</button><button class="${!isAr()?'on':''}" data-act="setLang" data-l="en">English</button></div></div>
   <form class="card" id="sForm"><h3>${t('company')}</h3><div class="grid g3">
    ${fld(t('companyAr'),`<input name="company" value="${h(s.company)}">`)}${fld(t('companyEn'),`<input name="companyEn" value="${h(s.companyEn)}">`)}${fld(t('phone'),`<input name="phone" dir="ltr" value="${h(s.phone)}">`)}
@@ -1856,14 +1870,14 @@ PAGES.settings={html(){
    <div class="tbl-wrap"><table class="t"><thead><tr><th>${t('username')}</th><th>${t('fullName')}</th><th>${t('role')}</th><th></th></tr></thead><tbody>
    ${(s.users||[]).length?visibleUsers().map(u=>`<tr><td dir="ltr" style="text-align:start"><b>${h(u.u)}</b> ${u.u===S.user.u?`<span class="tag">${t('you')}</span>`:''}</td><td>${h(u.name)}</td><td>${u.role==='owner'?`<span class="tag gold">${t('owner')}</span>`:t(u.role||'staff')}</td><td class="n"><div class="row" style="justify-content:flex-end">${((isAdmin&&u.role!=='owner')||u.u===S.user.u)?`<button class="btn sm" data-act="userForm" data-u="${h(u.u)}">${ic('pen')}${t('changePass')}</button>`:''}${isAdmin&&u.u!==S.user.u&&u.role!=='owner'?`<button class="btn sm icon" data-act="userDel" data-u="${h(u.u)}">${ic('trash')}</button>`:''}</div></td></tr>`).join(''):`<tr><td dir="ltr" style="text-align:start"><b>admin</b></td><td>${t('admin')}</td><td>${t('admin')}</td><td class="n"><span class="tag warn">admin / admin</span></td></tr>`}
    </tbody></table></div><p class="small muted" style="margin-bottom:0">${t('roleHint')}${isOwner()?'<br>'+t('ownerHidden'):''}</p></div>`}
-  ${isAdmin?`<div class="card"><h3>${t('backup')}</h3><div class="row"><button class="btn" data-act="exportJson">${ic('down')}${t('exportJson')}</button>${isAdmin?`<label class="btn">${ic('up')}${t('importJson')}<input type="file" accept=".json,application/json" id="impFile" class="hidden"></label>`:''}</div>
+  ${canBk?`<div class="card"><h3>${t('backup')}</h3><div class="row">${can('backup','export')?`<button class="btn" data-act="exportJson">${ic('down')}${t('exportJson')}</button>`:''}${can('backup','import')?`<label class="btn">${ic('up')}${t('importJson')}<input type="file" accept=".json,application/json" id="impFile" class="hidden"></label>`:''}</div>
    <p class="small muted" style="margin-bottom:0"><span class="dot ${S.mode}"></span> ${S.mode==='cloud'?t('storageCloud'):t('localNote')}${s.lastBackup?` · ${t('lastBackup')}: <b>${h(s.lastBackup)}</b>`:''}</p>${SB.client&&!(S.user&&S.user.sb)?`<div class="row" style="margin-top:12px"><button type="button" class="btn danger sm" data-act="sbOut">${ic('out')}${t('sbOut')}</button></div><p class="small muted" style="margin-bottom:0">${t('sbOutHint')}</p>`:''}</div>`:''}`;
 },mount(){
-  const fm=$('#sForm');fm.onsubmit=async e=>{e.preventDefault();if(!isAdmin())return;const fd=Object.fromEntries(new FormData(fm));const cur0=S.data.settings.find(x=>x.id==='main')||{id:'main',users:[]};
+  const fm=$('#sForm');fm.onsubmit=async e=>{e.preventDefault();if(!can('settings','edit'))return toast(t('noPerm'),'err');const fd=Object.fromEntries(new FormData(fm));const cur0=S.data.settings.find(x=>x.id==='main')||{id:'main',users:[]};
     const rec=Object.assign({},cur0,{id:'main',company:fd.company.trim()||DEF.company,companyEn:fd.companyEn.trim(),phone:fd.phone.trim(),whatsapp:(fd.whatsapp||'').trim(),logo:S.logoDraft!==undefined?S.logoDraft:(cur0.logo||''),address:fd.address.trim(),taxNo:fd.taxNo.trim(),cc:fd.cc.replace(/\D/g,''),currency:fd.currency.trim(),currencyEn:fd.currencyEn.trim(),decimals:Math.min(4,Math.max(0,parseInt(fd.decimals)||0)),taxRate:+fd.taxRate||0,taxOn:fd.taxOn==='on',itemTaxable:fd.itemTaxable==='on',blockNeg:fd.blockNeg==='on',expCats:String(fd.expCats||'').split(/[,،]/).map(x=>x.trim()).filter(Boolean)});
     try{await Store.save('settings',rec)}catch(err){return}S.logoDraft=undefined;toast(t('saved'),'ok');render()};
   const lf=$('#logoFile');if(lf)lf.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{S.logoDraft=await shrinkImage(f,360);paintLogo()}catch(err){toast(t('logoBad'),'err')}e.target.value=''};
-  const imp=$('#impFile');if(imp)imp.onchange=async e=>{const file=e.target.files[0];if(!file)return;if(file.size>25*1024*1024||!/\.json$/i.test(file.name)){e.target.value='';return toast(t('importBad'),'err')}try{const o=JSON.parse(await file.text());if(!o||typeof o!=='object'||Array.isArray(o)||!COLS.some(c=>Array.isArray(o[c])))return toast(t('importBad'),'err');if(!await confirmDlg(t('importConfirm')))return;
+  const imp=$('#impFile');if(imp)imp.onchange=async e=>{const file=e.target.files[0];if(!file)return;if(!can('backup','import'))return toast(t('noPerm'),'err');if(file.size>25*1024*1024||!/\.json$/i.test(file.name)){e.target.value='';return toast(t('importBad'),'err')}try{const o=JSON.parse(await file.text());if(!o||typeof o!=='object'||Array.isArray(o)||!COLS.some(c=>Array.isArray(o[c])))return toast(t('importBad'),'err');if(!await confirmDlg(t('importConfirm')))return;
     S.noLog=true;for(const col of COLS){if(!Array.isArray(o[col]))continue;for(const rec of o[col]){if(rec&&typeof rec==='object'&&typeof rec.id==='string'&&rec.id.length<=100)await Store.save(col,rec)}}S.noLog=false;toast(t('importDone'),'ok');render()}catch(err){S.noLog=false;toast(t('saveFailed'),'err')}};
 }};
 function userForm(uname){
@@ -1888,22 +1902,22 @@ function userForm(uname){
 /* ===================== personal accounts (server-side roles) ===================== */
 const ROLE_RANK={owner:0,admin:1,staff:2};
 async function loadMembers(){if(S.membersLoading)return;S.membersLoading=true;
-  try{const c=await SB.get();const {data,error}=await c.from('masdar_members').select('email,username,name,role,active');if(!error)S.members=(data||[]).sort((x,y)=>(ROLE_RANK[x.role]-ROLE_RANK[y.role])||x.email.localeCompare(y.email))}catch(e){}
+  try{const c=await SB.get();const {data,error}=await c.from('masdar_members').select('email,username,name,role,active,perms');if(!error)S.members=(data||[]).sort((x,y)=>(ROLE_RANK[x.role]-ROLE_RANK[y.role])||x.email.localeCompare(y.email))}catch(e){}
   S.membersLoading=false;S.membersLoaded=true;if(S.route==='settings'&&!$('#modal-root').innerHTML)render()}
 async function usersFn(body){const c=await SB.get();const {data,error}=await c.functions.invoke('masdar-users',{body});
   if(error){const st=error.context&&error.context.status;if(st===401){endSession();throw new Error('session')}let code='';try{const j=await error.context.json();code=j&&j.error}catch(e){}throw new Error(code||'failed')}if(data&&data.error)throw new Error(data.error);return data}
 function endSession(){toast(t('sessionEnded'),'err');setTimeout(()=>{SB.get().then(c=>c.auth.signOut({scope:'local'})).catch(()=>{}).finally(()=>location.reload())},1800)}
 const fnMsg=e=>{const k='fn_'+(e&&e.message);return L[k]?t(k):t('saveFailed')};
-function membersCard(){const adm=isAdmin();if(!S.membersLoaded)setTimeout(loadMembers,0);const list=S.members||[];const me=S.user.email;const legacy=adm?(settings().users||[]):[];
+function membersCard(){const adm=can('users','manage');if(!S.membersLoaded)setTimeout(loadMembers,0);const list=S.members||[];const me=S.user.email;const legacy=adm?(settings().users||[]):[];
   return `<div class="card"><div class="between" style="margin-bottom:12px"><h3 style="margin:0">${t('users')}</h3>${adm?`<button class="btn sm primary" data-act="memberForm">${ic('plus')}${t('addUser')}</button>`:''}</div>
    <div class="tbl-wrap"><table class="t"><thead><tr><th>${t('idLabel')}</th><th>${t('fullName')}</th><th>${t('role')}</th><th>${t('status')}</th><th></th></tr></thead><tbody>
-   ${list.length?list.map(m=>{const self=m.email===me;const canEd=adm&&(isOwner()||m.role==='staff');return `<tr><td dir="auto" style="text-align:start"><b>${h(m.username||m.email)}</b> ${self?`<span class="tag">${t('you')}</span>`:''}</td><td>${h(m.name||'')}</td><td>${m.role==='owner'?`<span class="tag gold">${t('owner')}</span>`:t(m.role)}</td><td>${m.active?t('accActive'):`<span class="tag">${t('accDisabled')}</span>`}</td><td class="n"><div class="row" style="justify-content:flex-end">${canEd?`<button class="btn sm" data-act="memberForm" data-e="${h(m.email)}">${ic('pen')}${t('accEdit')}</button>`:''}${canEd&&!self?`<button class="btn sm icon" data-act="memberDel" data-e="${h(m.email)}">${ic('trash')}</button>`:''}</div></td></tr>`}).join(''):`<tr><td colspan="5" class="muted">${S.membersLoaded?t('noData'):t('loadingData')}</td></tr>`}
+   ${list.length?list.map(m=>{const self=m.email===me;const canEd=adm&&(isOwner()||m.role==='staff');return `<tr><td dir="auto" style="text-align:start"><b>${h(m.username||m.email)}</b> ${self?`<span class="tag">${t('you')}</span>`:''}</td><td>${h(m.name||'')}</td><td>${m.role==='owner'?`<span class="tag gold">${t('owner')}</span>`:t(m.role)}${m.role!=='owner'&&m.perms?` <span class="tag">${t('permCustom')}</span>`:''}<div class="small muted">${permSummary(m)}</div></td><td>${m.active?t('accActive'):`<span class="tag">${t('accDisabled')}</span>`}</td><td class="n"><div class="row" style="justify-content:flex-end">${canEd?`<button class="btn sm" data-act="memberForm" data-e="${h(m.email)}">${ic('pen')}${t('accEdit')}</button>`:''}${canEd&&!self?`<button class="btn sm icon" data-act="memberDel" data-e="${h(m.email)}">${ic('trash')}</button>`:''}</div></td></tr>`}).join(''):`<tr><td colspan="5" class="muted">${S.membersLoaded?t('noData'):t('loadingData')}</td></tr>`}
    </tbody></table></div>
    <div class="row" style="margin-top:12px"><button class="btn sm" data-act="myPass">${ic('pen')}${t('changePass')}</button></div>
    <p class="small muted" style="margin-bottom:0">${t('roleHintSrv')}</p>
    ${legacy.length?`<h3 style="margin:18px 0 6px">${t('legacyUsers')}</h3><p class="small muted" style="margin-top:0">${t('legacyHint')}</p><div class="tbl-wrap"><table class="t"><tbody>${legacy.map(u=>`<tr><td dir="ltr" style="text-align:start">${h(u.u)}</td><td>${h(u.name||'')}</td><td>${u.role==='owner'?t('owner'):t(u.role||'staff')}</td><td class="n">${isOwner()||u.role==='staff'?`<button class="btn sm primary" data-act="memberForm" data-legacy="${h(u.u)}">${t('migrateUser')}</button>`:''}</td></tr>`).join('')}</tbody></table></div>${isOwner()?`<div class="row" style="margin-top:10px"><button class="btn sm danger" data-act="legacyClear">${ic('trash')}${t('legacyClear')}</button></div>`:''}`:''}
   </div>`}
-function memberForm(email,legacyU){if(!isAdmin())return toast(t('noPerm'),'err');
+function memberForm(email,legacyU){if(!can('users','manage'))return toast(t('noPerm'),'err');
   const m=email?(S.members||[]).find(x=>x.email===email):null;const lg=legacyU?(settings().users||[]).find(x=>x.u===legacyU):null;const self=!!(m&&m.email===S.user.email);
   const roles=isOwner()?['owner','admin','staff']:['staff'];const cur=m?m.role:(lg&&roles.includes(lg.role)?lg.role:'staff');
   openModal(`<div class="mh"><h3>${m?t('accEdit'):lg?t('migrateUser'):t('addUser')}</h3><button class="btn icon ghost" data-act="close">✕</button></div><form id="mForm"><div class="mb">
@@ -1912,17 +1926,34 @@ function memberForm(email,legacyU){if(!isAdmin())return toast(t('noPerm'),'err')
    ${fld(m?t('newPass')+' <span class="small muted">('+t('keepPassHint')+')</span>':t('password'),`<input name="password" type="password" minlength="8" ${m?'':'required'} autocomplete="new-password">`,!m)}
    ${fld(t('role'),`<select name="role" ${self?'disabled':''}>${roles.concat(m&&!roles.includes(m.role)?[m.role]:[]).map(r=>opt(r,t(r),cur)).join('')}</select>`)}
    ${m&&!self?`<label class="row" style="gap:10px;cursor:pointer"><span class="sw"><input type="checkbox" name="active" ${m.active?'checked':''}><i></i></span><span>${t('accActive')}</span></label>`:''}
-  </div><div class="err" id="mErr"></div></div><div class="mf"><button type="button" class="btn" data-act="close">${t('cancel')}</button><button class="btn primary" id="mSave">${t('save')}</button></div></form>`);
+  </div><div id="permBox">${permMatrix(m?(m.role==='owner'?null:(m.perms||ROLE_DEF[m.role]||ROLE_DEF.staff)):(ROLE_DEF[cur]||ROLE_DEF.staff),self||(m&&m.role==='owner')||cur==='owner')}</div><div class="err" id="mErr"></div></div><div class="mf"><button type="button" class="btn" data-act="close">${t('cancel')}</button><button class="btn primary" id="mSave">${t('save')}</button></div></form>`);
+  bindPermMatrix();const rs=$('#mForm [name=role]');if(rs)rs.onchange=()=>{const r=rs.value;$('#permBox').innerHTML=permMatrix(r==='owner'?null:(ROLE_DEF[r]||ROLE_DEF.staff),self||r==='owner');bindPermMatrix()};
   $('#mForm').onsubmit=async e=>{e.preventDefault();const f=e.target,fd=Object.fromEntries(new FormData(f));const er=$('#mErr');er.textContent='';
     const ident=String(fd.email||'').trim();if(!ident||(ident.includes('@')?!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ident):!/^[\p{L}\p{N}._-]{2,40}$/u.test(ident)))return er.textContent=t('fn_bad_email');if(fd.password&&fd.password.length<8)return er.textContent=t('passShort8');
     const body={action:m?'update':'create',email:m?m.email:ident.toLowerCase(),name:String(fd.name||'').trim()};
-    if(!self)body.role=fd.role||cur;if(fd.password)body.password=fd.password;if(m&&!self)body.active=fd.active==='on';
+    if(!self)body.role=fd.role||cur;if(fd.password)body.password=fd.password;if(!self&&body.role!=='owner'){const pm=readPermMatrix();if(pm)body.perms=pm}if(m&&!self)body.active=fd.active==='on';
     const btn=$('#mSave');btn.disabled=true;
     try{await usersFn(body)}catch(x){er.textContent=fnMsg(x);btn.disabled=false;return}
     if(lg){try{const cur0=clone(S.data.settings.find(x=>x.id==='main'));cur0.users=(cur0.users||[]).filter(x=>x.u!==lg.u);await Store.save('settings',cur0)}catch(x){}}
     S.membersLoaded=false;closeModal();toast(t('saved'),'ok');render()};
 }
-async function memberDel(email){if(!isAdmin()||email===S.user.email)return toast(t('noPerm'),'err');const mm=(S.members||[]).find(x=>x.email===email);if(!await confirmDlg(t('accDelQ')+'\n'+((mm&&mm.username)||email),1))return;
+function permSummary(m){if(m.role==='owner')return t('permAll');const p=m.perms||ROLE_DEF[m.role]||ROLE_DEF.staff;const n=PSECT.filter(x=>p[x.k]&&p[x.k].length).length;return t('permSections').replace('{n}',n).replace('{t}',PSECT.length)}
+function permMatrix(p,locked){
+  if(!p)return `<div class="alert" style="margin:14px 0 0">${ic('check')}<div>${t('permOwnerAll')}</div></div>`;
+  const mine=effPerms();const groups=[...new Set(PSECT.map(x=>x.g))];
+  return `<div class="between" style="margin:16px 0 6px"><h3 style="margin:0">${t('permTitle')}</h3>${locked?'':`<div class="row" style="gap:6px"><button type="button" class="btn sm" data-pfill="staff">${t('permTplStaff')}</button><button type="button" class="btn sm" data-pfill="admin">${t('permTplAdmin')}</button><button type="button" class="btn sm" data-pfill="none">${t('permTplNone')}</button></div>`}</div>
+   <p class="small muted" style="margin:0 0 8px">${locked?t('permLocked'):t('permHint')}</p>
+   <div class="perm-grid">${groups.map(g=>`<div class="perm-g">${t(g==='system'?'permSystem':g)}</div>${PSECT.filter(x=>x.g===g).map(x=>`<div class="perm-row"><b>${t('perm_'+x.k)}</b><div class="perm-acts">${x.acts.map(a=>{const own=isOwner()||(mine[x.k]||[]).includes(a);return `<label class="perm-chip ${(p[x.k]||[]).includes(a)?'on':''}"><input type="checkbox" data-pk="${x.k}" data-pa="${a}" ${(p[x.k]||[]).includes(a)?'checked':''} ${locked||!own?'disabled':''}><span>${t('pa_'+a)}</span></label>`}).join('')}</div></div>`).join('')}`).join('')}</div>`}
+function bindPermMatrix(){const box=$('#permBox');if(!box)return;
+  box.querySelectorAll('input[data-pk]').forEach(cb=>cb.onchange=()=>{const k=cb.dataset.pk,a=cb.dataset.pa;const q=sel=>box.querySelector(`input[data-pk="${k}"][data-pa="${sel}"]`);
+    if(cb.checked&&a!=='view'){const v=q('view');if(v&&!v.disabled)v.checked=true}
+    if(!cb.checked&&a==='view')box.querySelectorAll(`input[data-pk="${k}"]`).forEach(o=>{if(!o.disabled)o.checked=false});
+    box.querySelectorAll('input[data-pk]').forEach(o=>o.closest('.perm-chip').classList.toggle('on',o.checked))});
+  box.querySelectorAll('[data-pfill]').forEach(b=>b.onclick=()=>{const tpl=b.dataset.pfill==='none'?{}:ROLE_DEF[b.dataset.pfill];
+    box.querySelectorAll('input[data-pk]').forEach(o=>{if(!o.disabled)o.checked=!!(tpl[o.dataset.pk]&&tpl[o.dataset.pk].includes(o.dataset.pa));o.closest('.perm-chip').classList.toggle('on',o.checked)})})}
+function readPermMatrix(){const box=$('#permBox');if(!box||!box.querySelector('input[data-pk]'))return null;const out={};
+  box.querySelectorAll('input[data-pk]:checked').forEach(o=>{(out[o.dataset.pk]=out[o.dataset.pk]||[]).push(o.dataset.pa)});return out}
+async function memberDel(email){if(!can('users','manage')||email===S.user.email)return toast(t('noPerm'),'err');const mm=(S.members||[]).find(x=>x.email===email);if(!await confirmDlg(t('accDelQ')+'\n'+((mm&&mm.username)||email),1))return;
   try{await usersFn({action:'delete',email})}catch(x){return toast(fnMsg(x),'err')}S.membersLoaded=false;toast(t('deleted'),'ok');render()}
 function myPassForm(){openModal(`<div class="mh"><h3>${t('changePass')}</h3><button class="btn icon ghost" data-act="close">✕</button></div><form id="pForm"><div class="mb"><div class="grid g2">
    ${fld(t('newPass'),`<input name="p" type="password" required minlength="8" autocomplete="new-password">`,1)}${fld(t('confirmPass'),`<input name="p2" type="password" required minlength="8" autocomplete="new-password">`,1)}
@@ -1936,11 +1967,18 @@ function myPassForm(){openModal(`<div class="mh"><h3>${t('changePass')}</h3><but
 }
 
 /* ===================== roles & first admin ===================== */
-const STAFF_OK=new Set(['dashboard','doc-sale','list-sale','doc-issue','list-issue','doc-salesReturn','list-salesReturn','receipt','customers','custBalances','statement','items','dailyClose','settings','receiving','recvReport']);
 function isOwner(){return !!(S.user&&S.user.role==='owner')}
 function isAdmin(){return !!(S.user&&(S.user.role==='admin'||S.user.role==='owner'))}
 const visibleUsers=()=>(settings().users||[]).filter(u=>u.role!=='owner'||(S.user&&S.user.u===u.u));
-function canSee(k){return !S.user||isOwner()||isAdmin()||STAFF_OK.has(k)}
+const PSECT=[{"k":"sales","g":"sales","acts":["view","add","edit","delete"],"view":["list-sale"],"doc":["doc-sale"]},{"k":"issues","g":"sales","acts":["view","add","edit","delete"],"view":["list-issue"],"doc":["doc-issue"]},{"k":"salesReturns","g":"sales","acts":["view","add","edit","delete"],"view":["list-salesReturn"],"doc":["doc-salesReturn"]},{"k":"purchases","g":"purchases","acts":["view","add","edit","delete"],"view":["list-purchase"],"doc":["doc-purchase"]},{"k":"purchaseReturns","g":"purchases","acts":["view","add","edit","delete"],"view":["list-purchaseReturn"],"doc":["doc-purchaseReturn"]},{"k":"receipts","g":"accounts","acts":["view","add","edit","delete"],"view":["receipt"],"doc":[]},{"k":"payments","g":"accounts","acts":["view","add","edit","delete"],"view":["payment"],"doc":[]},{"k":"customers","g":"accounts","acts":["view","add","edit","delete"],"view":["customers","custBalances"],"doc":[]},{"k":"suppliers","g":"accounts","acts":["view","add","edit","delete"],"view":["suppliers","suppBalances"],"doc":[]},{"k":"statement","g":"accounts","acts":["view"],"view":["statement"],"doc":[]},{"k":"items","g":"inventory","acts":["view","add","edit","delete"],"view":["items"],"doc":["itemForm"]},{"k":"stockCount","g":"inventory","acts":["view","add","edit","delete"],"view":["stockCount"],"doc":[]},{"k":"receiving","g":"logistics","acts":["view","receive"],"view":["receiving","recvReport","dayInvoice"],"doc":[]},{"k":"prices","g":"pricesG","acts":["view"],"view":["purchPrices","purchByItem"],"doc":[]},{"k":"dailyClose","g":"reports","acts":["view"],"view":["dailyClose"],"doc":[]},{"k":"reports","g":"reports","acts":["view"],"view":["profit","expenses"],"doc":[]},{"k":"audit","g":"reports","acts":["view"],"view":["audit"],"doc":[]},{"k":"settings","g":"system","acts":["edit"],"view":[],"doc":[]},{"k":"backup","g":"system","acts":["export","import"],"view":[],"doc":[]},{"k":"users","g":"system","acts":["manage"],"view":[],"doc":[]}];
+const ROLE_DEF={admin:{"sales":["view","add","edit","delete"],"issues":["view","add","edit","delete"],"salesReturns":["view","add","edit","delete"],"purchases":["view","add","edit","delete"],"purchaseReturns":["view","add","edit","delete"],"receipts":["view","add","edit","delete"],"payments":["view","add","edit","delete"],"customers":["view","add","edit","delete"],"suppliers":["view","add","edit","delete"],"statement":["view"],"items":["view","add","edit","delete"],"stockCount":["view","add","edit","delete"],"receiving":["view","receive"],"prices":["view"],"dailyClose":["view"],"reports":["view"],"audit":["view"],"settings":["edit"],"backup":["export","import"],"users":["manage"]},staff:{"sales":["view","add","edit"],"issues":["view","add","edit"],"salesReturns":["view","add","edit"],"receipts":["view","add","edit"],"customers":["view","add","edit"],"statement":["view"],"items":["view","add"],"receiving":["view","receive"],"dailyClose":["view"]}};
+const PERM_ALL=Object.fromEntries(PSECT.map(x=>[x.k,x.acts.slice()]));
+function effPerms(u){u=u||S.user;if(!u)return PERM_ALL;if(u.role==='owner')return PERM_ALL;if(u.perms&&typeof u.perms==='object')return u.perms;return ROLE_DEF[u.role]||ROLE_DEF.staff}
+function can(k,a){if(!S.user||S.user.role==='owner')return true;const p=effPerms();return !!(p[k]&&p[k].includes(a))}
+const permKey=(col,rec)=>col==='vouchers'?((rec&&rec.kind)==='payment'?'payments':'receipts'):col==='counts'?'stockCount':col;
+function canSee(k){if(!S.user||k==='dashboard'||k==='settings'||isOwner())return true;const sec=PSECT.find(x=>x.view.includes(k)||x.doc.includes(k));if(!sec)return isAdmin();
+  return sec.doc.includes(k)?(can(sec.k,'add')||can(sec.k,'edit')):can(sec.k,'view')}
+function permClasses(){if(!S.user||isOwner())return '';const out=[];PSECT.forEach(x=>x.acts.forEach(a=>{if(!can(x.k,a))out.push('np-'+x.k+'-'+a)}));return out.join(' ')}
 function firstAdminForm(){
   openModal(`<div class="lock"></div><div class="mh"><h3>${t('faTitle')}</h3><button class="btn sm" data-act="logout">${ic('out')}${t('logout')}</button></div><form id="faForm"><div class="mb">
    <p style="margin-top:0">${t('faIntro')}</p><div class="grid g2">
@@ -2103,7 +2141,7 @@ PAGES.receiving={html(){const f=getF('recv',{st:'open',party:'',q:'',from:'2000-
   const card=d=>{const st=recvStatus(d);const lines=d.lines||[];
     return `<div class="card recv-card rc-${st}"><div class="between" style="gap:8px;flex-wrap:wrap"><div><b>${h(docNo('purchase',d))}</b> <span class="muted small">· ${h(d.date)}</span><div class="small">${h(partyName('supplier',d))}</div></div><div class="row" style="gap:6px">${recvChip(d)}</div></div>
     <div class="recv-lines">${lines.map((l,i)=>l.itemId?`<div class="recv-ln ${l.recvAt?'ok':''}"><div class="rl-main"><b>${h(lName(l))}</b><span class="muted small">${h(lCode(l))} · ${fq(l.qty)} ${h(l.unit||'')}</span>${l.recvAt?`<span class="small pos">✓ ${t('recvDone')} · ${h(recvWhen(l.recvAt))}${l.recvBy?' · '+h(l.recvBy):''}</span>`:''}</div>
-      ${l.recvAt?(isAdmin()?`<button class="btn sm ghost" data-act="recvUndo" data-id="${d.id}" data-i="${i}">${t('recvUndo')}</button>`:`<span class="rs rs-full">✓</span>`):`<button class="btn sm primary" data-act="recvLine" data-id="${d.id}" data-i="${i}">${ic('check')}${t('recvBtn')}</button>`}</div>`:'').join('')}</div>
+      ${l.recvAt?(can('purchases','edit')?`<button class="btn sm ghost" data-act="recvUndo" data-id="${d.id}" data-i="${i}">${t('recvUndo')}</button>`:`<span class="rs rs-full">✓</span>`):`<button class="btn sm primary" data-act="recvLine" data-id="${d.id}" data-i="${i}">${ic('check')}${t('recvBtn')}</button>`}</div>`:'').join('')}</div>
     <div class="row end" style="margin-top:10px;gap:8px">${canSee('list-purchase')?`<button class="btn sm" data-act="recvOpen" data-id="${d.id}">${ic('eye')}${t('openInv')}</button>`:''}${st!=='full'?`<button class="btn sm primary" data-act="recvAllBtn" data-id="${d.id}">${ic('check')}${t('recvAll')}</button>`:''}</div></div>`};
   return `<div class="pg-head"><div><h2>${t('receiving')}</h2><p>${t('recvSub')}</p></div><div class="row"><button class="btn" data-go="recvReport">${ic('file')}${t('recvReport')}</button></div></div>
   <div class="card"><div class="grid g4 v-f">
@@ -2229,10 +2267,10 @@ function dcReport(){const f=getF('dc');const D=dayData(f.date);const act=f.actua
     {caption:t('dcVouchers'),cols:[{h:t('method')},{h:t('receipt'),n:1},{h:t('payment'),n:1}],rows:D.vrows.map(r=>[r[0],fmt(r[1]),fmt(r[2])])}],totals,note:t('dcNote')})};}
 
 /* ===================== backup reminder ===================== */
-function backupAlert(){if(!isAdmin())return '';const any=Object.values(DOCS).some(c=>S.data[c.col].length)||S.data.items.length>20;if(!any)return '';
+function backupAlert(){if(!can('backup','export'))return '';const any=Object.values(DOCS).some(c=>S.data[c.col].length)||S.data.items.length>20;if(!any)return '';
   const lb=settings().lastBackup;const days=lb?Math.floor((Date.parse(today())-Date.parse(lb))/864e5):null;if(days!==null&&days<7)return '';
   return `<div class="alert info" style="align-items:center;flex-wrap:wrap">${ic('down')}<div style="flex:1">${lb?t('backupDue').replace('{d}',days):t('backupNever')}</div><button class="btn sm primary" data-act="exportJson">${ic('down')}${t('backupNow')}</button></div>`}
-async function markBackup(){if(!isAdmin())return;const cur0=clone(S.data.settings.find(x=>x.id==='main')||Object.assign({id:'main'},DEF));cur0.id='main';cur0.lastBackup=today();try{await Store.save('settings',cur0);render()}catch(e){}}
+async function markBackup(){if(!can('backup','export')||!can('settings','edit'))return;const cur0=clone(S.data.settings.find(x=>x.id==='main')||Object.assign({id:'main'},DEF));cur0.id='main';cur0.lastBackup=today();try{await Store.save('settings',cur0);render()}catch(e){}}
 
 /* ===================== 80mm receipt ===================== */
 function receipt80(d){const s=settings();const T=docTotals(d);const p=d.partyId?byId('customers',d.partyId):null;const tm=new Date(d.createdAt||Date.now());
@@ -2310,7 +2348,7 @@ const ACT={
   ppPdf(){openPreview({title:t('purchPrices'),html:ppReportHtml(),filename:t('purchPrices')+' '+today()})},
   recvLine(el){setRecv(el.dataset.id,[+el.dataset.i],true)},
   async recvAllBtn(el){const d=byId('purchases',el.dataset.id);if(!d)return;if(!await confirmDlg(t('recvAllQ')))return;setRecv(d.id,(d.lines||[]).map((l,i)=>l.itemId&&!l.recvAt?i:-1).filter(i=>i>=0),true)},
-  async recvUndo(el){if(!isAdmin())return;if(!await confirmDlg(t('recvUndoQ'),1))return;setRecv(el.dataset.id,[+el.dataset.i],false)},
+  async recvUndo(el){if(!can('purchases','edit'))return toast(t('noPerm'),'err');if(!await confirmDlg(t('recvUndoQ'),1))return;setRecv(el.dataset.id,[+el.dataset.i],false)},
   recvOpen(el){const d=byId('purchases',el.dataset.id);if(d)openDoc('purchase',d)},
   recvPdf(){openPreview({title:t('recvReport'),html:recvReportHtml(),filename:t('recvReport')+' '+today()})},
   payFull(){const T=docTotals(S.draft);S.draft.paid=T.total;const p=$('[data-f="paid"]');if(p)p.value=fx(T.total);updateDocTotals()},
@@ -2321,12 +2359,12 @@ const ACT={
   openVoucher(el){const v=byId('vouchers',el.dataset.id);if(v)openVoucher(v)},
   partyForm(el){partyForm(el.dataset.kind,el.dataset.id)},
   quickParty(el){partyForm(el.dataset.kind,null,rec=>{if(S.route==='doc'&&S.draft){S.draft.partyId=rec.id;S.draft.partyName=''}else if((S.route==='receipt'||S.route==='payment')&&S.vdraft){S.vdraft.partyId=rec.id}})},
-  async partyDel(el){if(!isAdmin())return toast(t('noPerm'),'err');const kind=el.dataset.kind,id=el.dataset.id;if(partyUsed(kind,id))return toast(t('cantDelUsed'),'err');if(!await confirmDlg(t('confirmDel'),1))return;try{await Store.remove(partyCol(kind),id);toast(t('deleted'),'ok');render()}catch(e){}},
+  async partyDel(el){const kind=el.dataset.kind,id=el.dataset.id;if(!can(kind==='supplier'?'suppliers':'customers','delete'))return toast(t('noPerm'),'err');if(partyUsed(kind,id))return toast(t('cantDelUsed'),'err');if(!await confirmDlg(t('confirmDel'),1))return;try{await Store.remove(partyCol(kind),id);toast(t('deleted'),'ok');render()}catch(e){}},
   balPdf(el){const kind=el.dataset.kind;const title=t(kind==='customer'?'custBalances':'suppBalances');openPreview({title,html:balReport(kind),filename:title+' '+today(),message:title+' — '+today()})},
   stmtKind(el){const f=getF('stmt');if(f.kind!==el.dataset.kind){f.kind=el.dataset.kind;f.party=''}render()},
   stmtPdf(){const r=stmtReport();openPreview({title:t('statement')+' — '+r.st.p.name,html:r.html,filename:t('statement')+' '+r.st.p.name+' '+today(),phone:r.st.p.phone,message:`${t('statement')} — ${r.st.p.name}\n${t('closingBal')}: ${money(r.st.close)}`})},
   itemsPdf(){openPreview({title:t('itemsReport'),html:itemsReport(),filename:t('itemsReport')+' '+today(),message:t('itemsReport')+' — '+today()})},
-  itemEdit(el){if(!isAdmin())return toast(t('noPerm'),'err');S.editItem=el.dataset.id;go('itemForm',null,true)},
+  itemEdit(el){if(!can('items','edit'))return toast(t('noPerm'),'err');S.editItem=el.dataset.id;go('itemForm',null,true)},
   itemView(el){const it=byId('items',el.dataset.id);if(it)openItem(it)},
   newUnitCode(el){const u=S.itemDraft&&S.itemDraft.units[+el.dataset.i];if(!u)return;u.barcode='';u.barcode=nextItemCode();const inp=$(`[data-iu="${el.dataset.i}:barcode"]`);if(inp)inp.value=u.barcode;S.dirty=true},
   addUnit(){S.itemDraft.units.push({name:'',factor:'',price:'',cost:'',barcode:nextItemCode()});if(S.itemDraft._quick){const bx=$('#qiUnitBox');if(bx)bx.innerHTML=qiUnitsHtml()}else render();const n=$$('[data-iu$=":name"]').pop();n&&n.focus()},
@@ -2339,7 +2377,7 @@ const ACT={
   migrate(){openMigrate()},
   setTaxMode(el){const d=S.itemDraft;if(!d)return;const m=el.dataset.m;d.taxable=m!=='exempt';d.taxIncl=m==='incl'?'1':'0';if(d.taxable&&!(+d.taxRate))d.taxRate=+settings().taxRate||10;render()},
   itemMove(el){const type=el.dataset.type;const d=byId(DOCS[type].col,el.dataset.id);if(d){closeModal();openDoc(type,d)}},
-  bulkTax(){if(!isAdmin())return;const n=S.data.items.length;const ex=S.data.items.filter(i=>i.taxable===false).length;
+  bulkTax(){if(!can('items','edit'))return toast(t('noPerm'),'err');const n=S.data.items.length;const ex=S.data.items.filter(i=>i.taxable===false).length;
     openModal(`<div class="mh"><h3>${t('bulkTaxTitle')}</h3><button class="btn icon ghost" data-act="close">✕</button></div><div class="mb">
      <p class="muted" style="margin-top:0">${n} ${t('nItems')} · ${t('exempt')}: ${ex}</p>
      <div class="grid" style="gap:10px"><button class="btn primary" data-bulk="0" style="min-height:48px">${t('bulkExempt')}</button><button class="btn" data-bulk="1" style="min-height:48px">${t('bulkTaxable')} (${fq(+settings().taxRate||0)}%)</button></div>
@@ -2354,7 +2392,7 @@ const ACT={
   translateNow(){autoTranslate(true)},
   addSearchItem(el){addItemToDraft(el.dataset.id,el.dataset.unit)},
   newCode(){const d=S.itemDraft;if(!d)return;d.code='';d.code=nextItemCode();S.dirty=true;const inp=$('[data-it="code"]');if(inp)inp.value=d.code;else render()},
-  async itemDel(el){if(!isAdmin())return toast(t('noPerm'),'err');if(itemUsed(el.dataset.id))return toast(t('cantDelUsed'),'err');if(!await confirmDlg(t('confirmDel'),1))return;try{await Store.remove('items',el.dataset.id);toast(t('deleted'),'ok');render()}catch(e){}},
+  async itemDel(el){if(!can('items','delete'))return toast(t('noPerm'),'err');if(itemUsed(el.dataset.id))return toast(t('cantDelUsed'),'err');if(!await confirmDlg(t('confirmDel'),1))return;try{await Store.remove('items',el.dataset.id);toast(t('deleted'),'ok');render()}catch(e){}},
   saveCount(){saveCount()},
   openCount(el){const x=byId('counts',el.dataset.id);if(x)openCount(x)},
   countSheet(){const st=stockMap();const list=S.data.items.slice().sort((a,b)=>(a.code||'').localeCompare(b.code||'',undefined,{numeric:true}));
@@ -2365,7 +2403,7 @@ const ACT={
   myPass(){myPassForm()},
   async legacyClear(){if(!isOwner())return;if(!await confirmDlg(t('legacyClearQ'),1))return;try{const cur0=clone(S.data.settings.find(x=>x.id==='main'));cur0.users=[];await Store.save('settings',cur0)}catch(x){return}toast(t('saved'),'ok');render()},
   async userDel(el){const tu=(settings().users||[]).find(x=>x.u===el.dataset.u);if(!isAdmin()||(tu&&tu.role==='owner'))return toast(t('ownerLocked'),'err');if(!await confirmDlg(t('confirmDel'),1))return;const cur0=clone(S.data.settings.find(x=>x.id==='main'));cur0.users=(cur0.users||[]).filter(x=>x.u!==el.dataset.u);try{await Store.save('settings',cur0);toast(t('deleted'),'ok');render()}catch(e){}},
-  async exportJson(){const o={app:'masdar',version:1,exportedAt:new Date().toISOString()};COLS.forEach(c=>o[c]=S.data[c]);
+  async exportJson(){if(!can('backup','export'))return toast(t('noPerm'),'err');const o={app:'masdar',version:1,exportedAt:new Date().toISOString()};COLS.forEach(c=>o[c]=S.data[c]);
     try{await saveFile('masdar-backup-'+today()+'.json',JSON.stringify(o,null,1));toast(t('pdfSaved').replace('PDF','JSON'),'ok');markBackup()}catch(e){toast(e&&e.code==='declined'?t('pdfDeclined'):t('saveFailed'),'err')}},
 };
 document.addEventListener('click',e=>{
@@ -2432,6 +2470,7 @@ document.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.datase
 
 /* ===================== boot ===================== */
 render();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.user&&S.user.sb)SB.me().then(m=>{if(!m){endSession();return}if(JSON.stringify([m.role,m.perms])!==JSON.stringify([S.user.role,S.user.perms])){S.me=m;S.user=m;saveSession();render()}}).catch(()=>{})});
 Store.init().then(()=>{loadSession();if(S.user&&S.user.isDefault&&(settings().users||[]).length)S.user=null;render()});
 </script>
 </body>

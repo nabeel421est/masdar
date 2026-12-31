@@ -1,7 +1,7 @@
 // masdar-users: the only way to create, change or remove Masdar accounts.
 // Runs with the service role inside Supabase; the key never reaches the browser.
 import { createClient } from "npm:@supabase/supabase-js@2.121.0";
-import { synthEmail, USERNAME } from "./shared.ts";
+import { synthEmail, USERNAME, effective, cleanPerms } from "./shared.ts";
 
 const URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -39,8 +39,10 @@ Deno.serve(async (req) => {
   if (list.length >= 20) return fail(req, 429, "rate_limited");
   list.push(now); hits.set(who.user.id, list);
 
-  const { data: me } = await admin.from("masdar_members").select("email,role,active").eq("user_id", who.user.id).maybeSingle();
-  if (!me || !me.active || (me.role !== "owner" && me.role !== "admin")) return fail(req, 403, "forbidden");
+  const { data: me } = await admin.from("masdar_members").select("email,role,active,perms").eq("user_id", who.user.id).maybeSingle();
+  if (!me || !me.active) return fail(req, 403, "forbidden");
+  const mine = effective(me.role, me.perms);
+  if (!(mine.users ?? []).includes("manage")) return fail(req, 403, "forbidden");
 
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return fail(req, 400, "bad_request"); }
@@ -55,10 +57,14 @@ Deno.serve(async (req) => {
   const role = b.role === undefined ? undefined : String(b.role);
   const password = b.password === undefined ? undefined : String(b.password);
   const active = b.active === undefined ? undefined : !!b.active;
+  const perms = b.perms === undefined ? undefined : cleanPerms(b.perms);
+  if (perms === "bad") return fail(req, 400, "bad_perms");
   if (role !== undefined && !ROLES.includes(role as typeof ROLES[number])) return fail(req, 400, "bad_role");
   if (password !== undefined && (password.length < 8 || password.length > 72)) return fail(req, 400, "weak_password");
   const isOwner = me.role === "owner";
   if (!isOwner && role !== undefined && role !== "staff") return fail(req, 403, "forbidden");
+  // a non-owner can only hand out permissions they hold themselves
+  if (!isOwner && perms) for (const [k, acts] of Object.entries(perms)) if (acts.some((a) => !(mine[k] ?? []).includes(a))) return fail(req, 403, "forbidden");
 
   const { data: target } = await admin.from("masdar_members").select("email,user_id,role,active").eq("email", email).maybeSingle();
   const self = target?.user_id === who.user.id;
@@ -90,16 +96,16 @@ Deno.serve(async (req) => {
       const { error: pe } = await admin.auth.admin.updateUserById(uid, { password, email_confirm: true, ban_duration: "none" });
       if (pe) return fail(req, 400, /password/i.test(pe.message) ? "weak_password" : "failed");
     } else uid = cu.user?.id;
-    const { error: ie } = await admin.from("masdar_members").insert({ email, username, user_id: uid, name: name ?? null, role: role ?? "staff", active: true });
+    const { error: ie } = await admin.from("masdar_members").insert({ email, username, user_id: uid, name: name ?? null, role: role ?? "staff", active: true, perms: (role ?? "staff") === "owner" ? null : (perms ?? null) });
     if (ie) return fail(req, 400, "failed");
-    await log("create", { email, name, role: role ?? "staff" });
+    await log("create", { email, name, role: role ?? "staff", perms: perms ?? null });
     return out(req, 200, { ok: true });
   }
 
   if (!target) return fail(req, 404, "not_found");
 
   if (action === "update") {
-    if (self && ((role !== undefined && role !== target.role) || active === false)) return fail(req, 403, "self");
+    if (self && ((role !== undefined && role !== target.role) || active === false || perms !== undefined)) return fail(req, 403, "self");
     if (target.role === "owner" && ((role !== undefined && role !== "owner") || active === false) && (await ownersLeft()) < 1) return fail(req, 400, "last_owner");
     if (password !== undefined || active !== undefined) {
       if (!target.user_id) return fail(req, 400, "failed");
@@ -113,6 +119,7 @@ Deno.serve(async (req) => {
     if (name !== undefined) row.name = name;
     if (role !== undefined) row.role = role;
     if (active !== undefined) row.active = active;
+    if (perms !== undefined) row.perms = (role ?? target.role) === "owner" ? null : perms;
     if (Object.keys(row).length) {
       const { error } = await admin.from("masdar_members").update(row).eq("email", email);
       if (error) return fail(req, 400, "failed");
