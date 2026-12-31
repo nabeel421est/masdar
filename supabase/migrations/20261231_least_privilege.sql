@@ -1,4 +1,4 @@
--- Masdar: least privilege + shared rate limiting for the sign-in helper. NOT applied yet.
+-- Masdar: least privilege + shared rate limiting for the sign-in helper. Applied to Masdar 2026-12-31.
 -- 1) The browser role only needs SELECT/INSERT/UPDATE/DELETE (all filtered by RLS).
 --    TRUNCATE ignores RLS, so it must never be granted; REFERENCES/TRIGGER are not needed.
 revoke truncate, references, trigger on table public.masdar_docs from authenticated, anon;
