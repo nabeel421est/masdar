@@ -1,4 +1,5 @@
 -- Masdar: shared data table. Only emails listed in masdar_members can read or write.
+-- See migrations/20261231_security_hardening.sql for the hardened version (private schema, checks, revokes).
 create table if not exists public.masdar_members (email text primary key);
 alter table public.masdar_members enable row level security;
 

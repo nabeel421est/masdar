@@ -1,0 +1,13 @@
+# secrets and local files — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sql.gz
+*.bak
+*.dump
+backups/
+node_modules/
+.DS_Store
+*.whl
