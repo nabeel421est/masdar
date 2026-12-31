@@ -1,7 +1,8 @@
 // masdar-smarterp: sends Masdar purchase invoices to SmartERP.
-// SmartERP's API has no "add purchase", so the invoice goes through SmartERP's own
-// "Add Purchase by CSV" page (signed in as a dedicated user), and the official API v3
-// is used to find suppliers/products and to confirm the purchase exists (no duplicates).
+// SmartERP's API has no "add purchase" (and the API feature is off for this account), so the
+// tool works through SmartERP's own pages, signed in as a dedicated user: supplier and product
+// search, "Add Purchase by CSV", the purchases list (to confirm and avoid duplicates) and
+// "Add payment". The official API v3 is only used, when available, to add missing items/suppliers.
 // Credentials come only from Edge Function secrets: SMARTERP_COMPANY, SMARTERP_USERNAME, SMARTERP_PASSWORD.
 import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 
@@ -128,29 +129,44 @@ class Erp {
   }
 }
 
-// ---------- SmartERP lookups ----------
+// ---------- SmartERP lookups (through its own pages) ----------
+async function webJson(erp: Erp, path: string, init: RequestInit = {}) {
+  await erp.webLogin();
+  const r = await erp.web(path, { ...init, headers: { ...(init.headers as Record<string, string> ?? {}), "X-Requested-With": "XMLHttpRequest" } });
+  try { return JSON.parse(r.html); } catch { if (/id="form_login"/.test(r.html)) { erp.webReady = false; } throw new Fail("web_bad_response", path.split("?")[0]); }
+}
 async function findPurchase(erp: Erp, ref: string) {
-  const j = await erp.api("GET", "purchase/purchases_list", { search: ref, limit: 50, offset: 0 });
-  const hit = rows(j).find((p) => String(pick(p, "reference_no", "reference", "ref") ?? "") === ref);
+  const list = "/purchases/getPurchasesNew/all?ajax=1";
+  const head = await webJson(erp, list, { method: "POST", body: new URLSearchParams({ sEcho: "1", iDisplayStart: "0", iDisplayLength: "1" }) });
+  const total = +head.iTotalDisplayRecords || +head.iTotalRecords || 0;
+  const page = await webJson(erp, list, { method: "POST", body: new URLSearchParams({ sEcho: "2", iDisplayStart: String(Math.max(0, total - 300)), iDisplayLength: "300" }) });
+  const hit = (page.aaData ?? []).find((r: J) => Array.isArray(r) && String(r[3] ?? "").trim() === ref);
   if (!hit) return null;
-  return { id: String(pick(hit, "id", "purchase_id")), total: +(pick(hit, "grand_total", "total") ?? NaN), paid: +(pick(hit, "paid") ?? 0) };
+  return { id: String(hit[0]), total: +hit[18], paid: +hit[19] };
+}
+const supName = (t: string) => String(t ?? "").replace(/\s*\((المورد|Supplier|الشركة|Company)\)\s*$/i, "");
+async function searchSuppliers(erp: Erp, q: string) {
+  const j = await webJson(erp, "/suppliers/suggestions?term=" + encodeURIComponent(q) + "&limit=20");
+  return (j.results ?? []).filter((x: J) => x.id).map((x: J) => ({ id: String(x.id), name: supName(x.text) }));
 }
 async function supplierFor(erp: Erp, sb: J, cfg: J, maps: Record<string, string>, d: J) {
   const key = "supplier:" + (d.partyId || "__none__");
   if (maps[key]) return maps[key];
   const name = String(d.partyName || "").trim();
   if (!d.partyId || !name) return "";
-  const j = await erp.api("GET", "supplier/suppliers_list", { search: name, limit: 50, offset: 0 });
-  const hit = rows(j).find((s) => norm(pick(s, "name", "company")) === norm(name) || norm(pick(s, "company")) === norm(name));
-  let id = hit ? String(pick(hit, "id")) : "";
+  let id = (await searchSuppliers(erp, name)).find((s: J) => norm(s.name) === norm(name))?.id ?? "";
   if (!id && cfg.create_missing_suppliers) {
     const sup = (await sb.from("masdar_docs").select("data").eq("col", "suppliers").eq("id", d.partyId).maybeSingle()).data?.data ?? {};
-    const a = await erp.api("POST", "supplier/add", { name, company: name, phone: sup.phone ?? "", address: sup.address ?? "", email: "", city: "" });
-    id = String(pick(a, "id", "supplier_id") ?? findKey(a, ["id"]) ?? "");
-    if (!id) { const again = rows(await erp.api("GET", "supplier/suppliers_list", { search: name, limit: 50, offset: 0 })).find((s) => norm(pick(s, "name", "company")) === norm(name)); id = again ? String(pick(again, "id")) : ""; }
+    try { await erp.api("POST", "supplier/add", { name, company: name, phone: sup.phone ?? "", address: sup.address ?? "", email: "", city: "" }); }
+    catch (e) { if (e instanceof Fail && e.code === "api_login") throw new Fail("create_needs_api", "", false); throw e; }
+    id = (await searchSuppliers(erp, name)).find((s: J) => norm(s.name) === norm(name))?.id ?? "";
   }
   if (id) { maps[key] = id; await sb.rpc("masdar_smarterp_svc", { p_action: "set_map", p_args: { kind: "supplier", local_id: d.partyId, remote_id: id, remote_name: name } }); }
   return id;
+}
+async function findProduct(erp: Erp, cfg: J, code: string) {
+  const j = await webJson(erp, "/purchases/suggestions?term=" + encodeURIComponent(code) + "&warehouse_id=" + (cfg.warehouse_id ?? 1) + "&supplier_id=");
+  return (Array.isArray(j) ? j : []).find((p: J) => p && p.row && String(p.row.code ?? "") === code) ?? null;
 }
 async function productCode(erp: Erp, sb: J, cfg: J, maps: Record<string, string>, items: Map<string, J>, l: J) {
   const it = items.get(l.itemId) ?? {};
@@ -158,15 +174,15 @@ async function productCode(erp: Erp, sb: J, cfg: J, maps: Record<string, string>
   if (maps[key]) return maps[key];
   const code = String(it.code ?? l.code ?? "").trim();
   if (!code) return "";
-  const j = await erp.api("GET", "products/get_products_list", { search: code, limit: 50, offset: 0 });
-  let hit = rows(j).find((p) => String(pick(p, "code", "barcode") ?? "") === code);
+  let hit = await findProduct(erp, cfg, code);
   if (!hit && cfg.create_missing_items) {
-    await erp.api("POST", "products/add", { name: it.name ?? l.name, code, price: +(it.price ?? 0) || +(l.price ?? 0), cost: +(it.cost ?? 0) || +(l.price ?? 0) });
-    hit = rows(await erp.api("GET", "products/get_products_list", { search: code, limit: 50, offset: 0 })).find((p) => String(pick(p, "code", "barcode") ?? "") === code);
+    try { await erp.api("POST", "products/add", { name: it.name ?? l.name, code, price: +(it.price ?? 0) || +(l.price ?? 0), cost: +(it.cost ?? 0) || +(l.price ?? 0) }); }
+    catch (e) { if (e instanceof Fail && e.code === "api_login") throw new Fail("create_needs_api", "", false); throw e; }
+    hit = await findProduct(erp, cfg, code);
   }
   if (!hit) return "";
   maps[key] = code;
-  await sb.rpc("masdar_smarterp_svc", { p_action: "set_map", p_args: { kind: "item", local_id: l.itemId || l.code, remote_id: code, remote_name: String(pick(hit, "name") ?? "") } });
+  await sb.rpc("masdar_smarterp_svc", { p_action: "set_map", p_args: { kind: "item", local_id: l.itemId || l.code, remote_id: code, remote_name: String(hit.label ?? "").slice(0, 120) } });
   return code;
 }
 
@@ -262,22 +278,18 @@ Deno.serve(async (req) => {
   const erp = new Erp();
   try {
     if (action === "test") {
-      const res: J = { api: false, web: false };
-      await erp.apiLogin(); res.api = true;
-      const sample = (j: J) => { const r0 = rows(j)[0]; return r0 ? Object.keys(r0).slice(0, 30) : Object.keys(j ?? {}).slice(0, 15); };
-      res.purchase_keys = sample(await erp.api("GET", "purchase/purchases_list", { limit: 1, offset: 0 }));
-      res.supplier_keys = sample(await erp.api("GET", "supplier/suppliers_list", { limit: 1, offset: 0 }));
-      res.product_keys = sample(await erp.api("GET", "products/get_products_list", { limit: 1, offset: 0 }));
-      const page = await erp.form("/purchases/purchase_by_csv"); res.web = /name="add_pruchase"/.test(page);
+      const res: J = { web: false, csv: false, list: false, api: false };
+      await erp.webLogin(); res.web = true;
+      const page = await erp.form("/purchases/purchase_by_csv"); res.csv = /name="add_pruchase"/.test(page) && /name="userfile"/.test(page);
+      const head = await webJson(erp, "/purchases/getPurchasesNew/all?ajax=1", { method: "POST", body: new URLSearchParams({ sEcho: "1", iDisplayStart: "0", iDisplayLength: "1" }) });
+      res.list = Array.isArray(head.aaData); res.purchases = +head.iTotalDisplayRecords || 0;
+      try { await erp.apiLogin(); res.api = true; } catch { res.api = false; }
       return out(req, 200, res);
     }
-    if (action === "suppliers") {
-      const j = await erp.api("GET", "supplier/suppliers_list", { search: String(body.q ?? ""), limit: 50, offset: 0 });
-      return out(req, 200, { rows: rows(j).map((s) => ({ id: String(pick(s, "id")), name: String(pick(s, "name", "company") ?? ""), company: String(pick(s, "company") ?? "") })) });
-    }
+    if (action === "suppliers") return out(req, 200, { rows: await searchSuppliers(erp, String(body.q ?? "").trim() || "a") });
     if (action === "products") {
-      const j = await erp.api("GET", "products/get_products_list", { search: String(body.q ?? ""), limit: 30, offset: 0 });
-      return out(req, 200, { rows: rows(j).map((p) => ({ id: String(pick(p, "id")), code: String(pick(p, "code") ?? ""), name: String(pick(p, "name") ?? "") })) });
+      const j = await webJson(erp, "/purchases/suggestions?term=" + encodeURIComponent(String(body.q ?? "")) + "&warehouse_id=1&supplier_id=");
+      return out(req, 200, { rows: (Array.isArray(j) ? j : []).filter((p: J) => p && p.row).map((p: J) => ({ id: String(p.item_id ?? p.id), code: String(p.row.code ?? ""), name: String(p.label ?? "") })) });
     }
     // run
     const cfg = (await sb.rpc("masdar_smarterp_svc", { p_action: "config", p_args: {} })).data ?? {};
