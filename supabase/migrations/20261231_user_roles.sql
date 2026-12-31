@@ -1,5 +1,5 @@
 -- Masdar: personal accounts with server-side roles (owner / admin / staff).
--- Requires 20261231_security_hardening.sql first. NOT applied yet.
+-- Requires 20261231_security_hardening.sql first. Applied to Masdar 2026-12-31.
 -- Accounts are created and changed only by the masdar-users Edge Function (service role).
 begin;
 

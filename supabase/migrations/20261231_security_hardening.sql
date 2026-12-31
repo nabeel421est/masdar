@@ -1,4 +1,4 @@
--- Masdar security hardening (NOT applied yet — review, then apply to the Masdar project).
+-- Masdar security hardening (applied to Masdar 2026-12-31).
 -- Safe for current data: every existing row already satisfies the new checks (verified 2026-12-31).
 begin;
 

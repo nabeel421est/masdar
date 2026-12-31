@@ -57,8 +57,9 @@ Deno.serve(async (req) => {
 
   const email = synthEmail(username);
   const role = ["owner", "admin", "staff"].includes(old.role) ? old.role : "staff";
-  const { data: exists } = await admin.from("masdar_members").select("email").or(`email.eq.${email},username.eq.${username}`).maybeSingle();
-  if (exists) return fail(req, 409, "exists");
+  const { data: byEmail } = await admin.from("masdar_members").select("email").eq("email", email).maybeSingle();
+  const { data: byName } = await admin.from("masdar_members").select("email").eq("username", username).maybeSingle();
+  if (byEmail || byName) return fail(req, 409, "exists");
 
   const { data: cu, error } = await admin.auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { name: old.name ?? username } });
   if (error || !cu.user) return fail(req, 400, /password/i.test(error?.message ?? "") ? "weak_password" : "failed");
