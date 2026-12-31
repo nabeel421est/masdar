@@ -7,7 +7,6 @@ import { synthEmail, USERNAME } from "./shared.ts";
 const URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ORIGINS = (Deno.env.get("MASDAR_ORIGINS") ?? "https://nabeel421est.github.io").split(",").map((s) => s.trim());
-const hits = new Map<string, number[]>();
 
 function cors(req: Request) {
   const o = req.headers.get("origin") ?? "";
@@ -40,16 +39,15 @@ Deno.serve(async (req) => {
   const password = String(b.password ?? "");
   if (!USERNAME.test(username) || !password || password.length > 200) return fail(req, 401, "invalid");
 
-  // 5 tries per minute per username and per address
-  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
-  const now = Date.now();
-  for (const key of ["u:" + username, "ip:" + ip]) {
-    const l = (hits.get(key) ?? []).filter((t) => now - t < 60_000);
-    if (l.length >= 5) return fail(req, 429, "rate_limited");
-    l.push(now); hits.set(key, l);
-  }
-
   const admin = createClient(URL, SERVICE, { auth: { persistSession: false, autoRefreshToken: false } });
+  // 10 tries per 15 minutes per username and per address, shared by every function instance
+  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+  const now = Date.now();
+  for (const key of ["login:u:" + username, "login:ip:" + ip]) {
+    const { data: n, error: re } = await admin.rpc("masdar_rate_hit", { p_key: key, p_window_seconds: 900 });
+    if (re) return fail(req, 503, "failed");
+    if ((n as number) >= 10) return fail(req, 429, "rate_limited");
+  }
   const { data: st } = await admin.from("masdar_docs").select("data").eq("col", "settings").eq("id", "main").maybeSingle();
   const users: Array<Record<string, string>> = (st?.data?.users ?? []) as Array<Record<string, string>>;
   const old = users.find((x) => String(x.u ?? "").normalize("NFC").toLowerCase() === username);

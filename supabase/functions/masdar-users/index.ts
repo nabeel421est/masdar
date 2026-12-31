@@ -86,16 +86,12 @@ Deno.serve(async (req) => {
     let uid: string | undefined;
     const { data: cu, error } = await admin.auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { name } });
     if (error) {
-      if (!/already|registered|exists/i.test(error.message)) return fail(req, 400, /password/i.test(error.message) ? "weak_password" : "failed");
-      for (let page = 1; page <= 20 && !uid; page++) {
-        const { data: lu } = await admin.auth.admin.listUsers({ page, perPage: 200 });
-        uid = lu?.users.find((u) => (u.email ?? "").toLowerCase() === email)?.id;
-        if (!lu || lu.users.length < 200) break;
-      }
-      if (!uid) return fail(req, 400, "failed");
-      const { error: pe } = await admin.auth.admin.updateUserById(uid, { password, email_confirm: true, ban_duration: "none" });
-      if (pe) return fail(req, 400, /password/i.test(pe.message) ? "weak_password" : "failed");
-    } else uid = cu.user?.id;
+      // An address that already has an account (but is not a member) is refused: setting its
+      // password here would hand that account to whoever is creating the user.
+      if (/already|registered|exists/i.test(error.message)) return fail(req, 409, "exists");
+      return fail(req, 400, /password/i.test(error.message) ? "weak_password" : "failed");
+    }
+    uid = cu.user?.id;
     const { error: ie } = await admin.from("masdar_members").insert({ email, username, user_id: uid, name: name ?? null, role: role ?? "staff", active: true, perms: (role ?? "staff") === "owner" ? null : (perms ?? null) });
     if (ie) return fail(req, 400, "failed");
     await log("create", { email, name, role: role ?? "staff", perms: perms ?? null });
