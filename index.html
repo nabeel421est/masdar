@@ -662,7 +662,7 @@ wrongLogin:['اسم المستخدم أو كلمة المرور غير صحيح�
 feat1:['حسابات العملاء والموردين وكشوف الحساب','Customer & supplier accounts and statements'],feat2:['فواتير المبيعات والمشتريات والمرتجعات','Sales, purchases and returns'],feat3:['تقارير PDF ومشاركة عبر واتساب','PDF reports shared via WhatsApp'],
 logout:['خروج','Sign out'],hello:['مرحباً','Welcome'],hideMenu:['إخفاء القائمة','Hide menu'],showMenu:['إظهار القائمة','Show menu'],lang:['English','العربية'],
 dashboard:['لوحة التحكم','Dashboard'],accounts:['الحسابات','Accounts'],inventory:['المخزون','Inventory'],sales:['المبيعات','Sales'],purchases:['المشتريات','Purchases'],settings:['الإعدادات','Settings'],
-statement:['كشف حساب','Account statement'],payment:['سند صرف','Payment voucher'],clearFilters:['مسح الفلاتر','Clear filters'],sbSubUser:['ادخل باسم المستخدم أو البريد وكلمة المرور','Sign in with your username or email and password'],idLabel:['اسم المستخدم أو البريد','Username or email'],legacyWeak:['كلمة مرورك القديمة قصيرة جداً. اطلب من المالك تعيين كلمة جديدة لك','Your old password is too short. Ask the owner to set a new one'],
+statement:['كشف حساب','Account statement'],payment:['سند صرف','Payment voucher'],clearFilters:['مسح الفلاتر','Clear filters'],sbSubUser:['ادخل باسم المستخدم أو البريد وكلمة المرور','Sign in with your username or email and password'],idLabel:['اسم المستخدم أو البريد','Username or email'],sessionEnded:['انتهت جلستك على هذا الجهاز، ادخل من جديد','Your session on this device has ended, please sign in again'],samePass:['كلمة المرور الجديدة يجب أن تختلف عن الحالية','The new password must be different from the current one'],legacyWeak:['كلمة مرورك القديمة قصيرة جداً. اطلب من المالك تعيين كلمة جديدة لك','Your old password is too short. Ask the owner to set a new one'],
 accActive:['مفعّل','Active'],accDisabled:['موقوف','Disabled'],accEdit:['تعديل','Edit'],accDelQ:['حذف هذا المستخدم نهائياً؟ لن يستطيع الدخول بعد الآن.','Delete this user permanently? They will no longer be able to sign in.'],
 keepPassHint:['اتركها فارغة لعدم التغيير','leave empty to keep'],passShort8:['كلمة المرور 8 أحرف على الأقل','Password must be at least 8 characters'],
 roleHintSrv:['الصلاحيات تُطبَّق على الخادم: الموظف يرى البيانات ويضيف المبيعات والصرف والمرتجعات وسندات القبض والعملاء والأصناف الجديدة ويؤكد الاستلام، ولا يحذف ولا يعدّل المشتريات أو الإعدادات. المدير يدير كل شيء عدا المالكين وحذف السجل.','Roles are enforced on the server: staff can view data and add sales, issues, returns, receipts, customers and new items and confirm receiving, but cannot delete or change purchases or settings. Admins manage everything except owners and the activity log.'],
@@ -902,7 +902,8 @@ const Store={
     let db=this.db;
     if(!db){if(inClaude){try{db=await Promise.race([api.use('db'),new Promise(r=>setTimeout(()=>r(null),15000))])}catch(e){db=null}}
       else{try{const c=await SB.get();const {data}=await c.auth.getSession();if(!data||!data.session){S.mode='sbauth';return}
-        if(CLOUD_AUTH()){const me=await SB.me();if(!me){S.me=null;S.sbErr='sbNoAccess';try{await c.auth.signOut({scope:'local'})}catch(e){}S.mode='sbauth';return}S.me=me;S.user=me;S.sbErr=''}
+        if(CLOUD_AUTH()){const {error:ue}=await c.auth.getUser();if(ue&&(ue.status===401||ue.status===403||/session|jwt/i.test((ue.code||'')+(ue.message||'')))){try{await c.auth.signOut({scope:'local'})}catch(e){}S.me=null;S.sbErr='sessionEnded';S.mode='sbauth';return}
+          const me=await SB.me();if(!me){S.me=null;S.sbErr='sbNoAccess';try{await c.auth.signOut({scope:'local'})}catch(e){}S.mode='sbauth';return}S.me=me;S.user=me;S.sbErr=''}
         db=SB.makeDb(c)}catch(e){db=null}}}
     if(!db){S.mode='nocloud';return}
     this.db=db;S.mode='cloud';
@@ -1927,7 +1928,9 @@ function myPassForm(){openModal(`<div class="mh"><h3>${t('changePass')}</h3><but
   </div><div class="err" id="pErr"></div></div><div class="mf"><button type="button" class="btn" data-act="close">${t('cancel')}</button><button class="btn primary">${t('save')}</button></div></form>`);
   $('#pForm').onsubmit=async e=>{e.preventDefault();const fd=Object.fromEntries(new FormData(e.target));const er=$('#pErr');
     if(fd.p.length<8)return er.textContent=t('passShort8');if(fd.p!==fd.p2)return er.textContent=t('passMismatch');
-    try{const c=await SB.get();const {error}=await c.auth.updateUser({password:fd.p});if(error){er.textContent=/weak|short|pwned|leak/i.test(error.message||'')?t('fn_weak_password'):t('saveFailed');return}}catch(x){er.textContent=t('cloudFail');return}
+    try{const c=await SB.get();const {error}=await c.auth.updateUser({password:fd.p});if(error){const m=(error.code||'')+' '+(error.message||'');
+      if(error.status===403||/session_not_found|session/i.test(m)){er.textContent=t('sessionEnded');setTimeout(()=>{c.auth.signOut({scope:'local'}).catch(()=>{}).finally(()=>location.reload())},1800);return}
+      er.textContent=/same_password|different/i.test(m)?t('samePass'):/weak|short|pwned|leak/i.test(m)?t('fn_weak_password'):t('saveFailed');return}}catch(x){er.textContent=t('cloudFail');return}
     closeModal();toast(t('passChanged'),'ok')};
 }
 
