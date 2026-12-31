@@ -1,6 +1,7 @@
 // masdar-users: the only way to create, change or remove Masdar accounts.
 // Runs with the service role inside Supabase; the key never reaches the browser.
 import { createClient } from "npm:@supabase/supabase-js@2.121.0";
+import { synthEmail, USERNAME } from "./shared.ts";
 
 const URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -44,8 +45,12 @@ Deno.serve(async (req) => {
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return fail(req, 400, "bad_request"); }
   const action = String(b.action ?? "");
-  const email = String(b.email ?? "").trim().toLowerCase();
-  if (!EMAIL.test(email) || email.length > 254) return fail(req, 400, "bad_email");
+  const ident = String(b.email ?? "").normalize("NFC").trim().toLowerCase();
+  let email = ident, username: string | null = null;
+  if (!ident.includes("@")) {
+    if (!USERNAME.test(ident)) return fail(req, 400, "bad_email");
+    username = ident; email = synthEmail(ident);
+  } else if (!EMAIL.test(email) || email.length > 254) return fail(req, 400, "bad_email");
   const name = b.name === undefined ? undefined : String(b.name).trim().slice(0, 80);
   const role = b.role === undefined ? undefined : String(b.role);
   const password = b.password === undefined ? undefined : String(b.password);
@@ -66,7 +71,7 @@ Deno.serve(async (req) => {
   };
   const log = async (act: string, rec: Record<string, unknown>) => {
     const id = "u" + now.toString(36) + crypto.randomUUID().replace(/-/g, "").slice(0, 8);
-    await admin.from("masdar_docs").insert({ col: "logs", id, data: { id, ts: now, user: me.email, userName: me.email, action: act, col: "users", recId: email, ref: email, amount: 0, kind: "", info: rec } });
+    await admin.from("masdar_docs").insert({ col: "logs", id, data: { id, ts: now, user: me.email, userName: me.email, action: act, col: "users", recId: username ?? email, ref: username ?? email, amount: 0, kind: "", info: rec } });
   };
 
   if (action === "create") {
@@ -85,7 +90,7 @@ Deno.serve(async (req) => {
       const { error: pe } = await admin.auth.admin.updateUserById(uid, { password, email_confirm: true, ban_duration: "none" });
       if (pe) return fail(req, 400, /password/i.test(pe.message) ? "weak_password" : "failed");
     } else uid = cu.user?.id;
-    const { error: ie } = await admin.from("masdar_members").insert({ email, user_id: uid, name: name ?? null, role: role ?? "staff", active: true });
+    const { error: ie } = await admin.from("masdar_members").insert({ email, username, user_id: uid, name: name ?? null, role: role ?? "staff", active: true });
     if (ie) return fail(req, 400, "failed");
     await log("create", { email, name, role: role ?? "staff" });
     return out(req, 200, { ok: true });

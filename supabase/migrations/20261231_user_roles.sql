@@ -9,6 +9,7 @@ alter table public.masdar_members
   add column if not exists name text,
   add column if not exists role text not null default 'staff',
   add column if not exists active boolean not null default true,
+  add column if not exists username text unique,
   add column if not exists created_at timestamptz not null default now();
 alter table public.masdar_members drop constraint if exists masdar_members_role_chk;
 alter table public.masdar_members add constraint masdar_members_role_chk check (role in ('owner','admin','staff'));
